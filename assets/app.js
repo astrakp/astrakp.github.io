@@ -1,12 +1,64 @@
-/* Portfolio site behavior: filters, search, stat counters, scroll reveal. */
+/* Portfolio site behavior: nav, scroll progress, filters, counters, reveal. */
 (function () {
   'use strict';
+
+  var nav = document.getElementById('nav');
+  var menuBtn = document.getElementById('menu-btn');
+  var navLinks = document.getElementById('nav-links');
+
+  /* ---- Mobile menu ---- */
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (navLinks) {
+      navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  }
+
+  /* ---- Scroll progress + back-to-top ---- */
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('to-top');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    if (progress) progress.style.width = (pct * 100).toFixed(2) + '%';
+    if (toTop) toTop.classList.toggle('show', h.scrollTop > 500);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- Active nav link ---- */
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = navAnchors
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navAnchors.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (s) { nio.observe(s); });
+  }
 
   /* ---- Technique filter + search ---- */
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.tech'));
   var search = document.getElementById('tech-search');
   var empty = document.getElementById('tech-empty');
+  var count = document.getElementById('tech-count');
+  var total = cards.length;
   var activeDomain = 'all';
 
   function apply() {
@@ -20,6 +72,7 @@
       if (show) visible++;
     });
     if (empty) empty.style.display = visible ? 'none' : 'block';
+    if (count) count.innerHTML = 'Showing <b>' + visible + '</b> of ' + total;
   }
 
   chips.forEach(function (chip) {
@@ -31,6 +84,7 @@
     });
   });
   if (search) search.addEventListener('input', apply);
+  apply();
 
   /* ---- Stat counters ---- */
   var stats = Array.prototype.slice.call(document.querySelectorAll('[data-target]'));

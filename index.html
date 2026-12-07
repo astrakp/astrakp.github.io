@@ -20,15 +20,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='18' fill='%23ffb627'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<nav class="nav">
+<div class="progress" id="progress"></div>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+<a class="to-top" href="#top" id="to-top" aria-label="Back to top">↑</a>
+
+<nav class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top">Kapil Dabhade <span class="dot">_</span> <small>astrakp</small></a>
-    <div class="nav-links">
+    <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
       <a href="#overview">Overview</a>
       <a href="#domains">Domains</a>
       <a href="#techniques">Techniques</a>
@@ -42,8 +49,11 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <img class="avatar" src="https://avatars.githubusercontent.com/u/247564641?v=4" alt="Kapil Dabhade" width="64" height="64" loading="lazy">
-        <span class="eyebrow">Offensive Security · Training Bank</span>
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/247564641?v=4" alt="Kapil Dabhade" width="68" height="68" loading="lazy">
+        <div class="hero-top">
+          <span class="eyebrow">Offensive Security · Training Bank</span>
+          <span class="status"><i class="live"></i> 200+ labs indexed</span>
+        </div>
         <h1>200+ hands-on labs.<br>One transferable <span class="accent">mindset.</span></h1>
         <p class="lead">
           Every solved lab is written up as a debrief: root cause, exploit path, and the
@@ -72,7 +82,7 @@ crypto <span class="k">8</span> · blockchain <span class="k">8</span>
 ad <span class="k">6</span> · cloud <span class="k">3</span> …
 
 <span class="p">$</span> cat mindset.txt
-<span class="c">Map the primitive, then ship the debrief.</span>
+<span class="c">Map the primitive, then ship the debrief.</span><span class="cursor"></span>
         </pre>
       </div>
     </div>
@@ -88,10 +98,22 @@ ad <span class="k">6</span> · cloud <span class="k">3</span> …
       <p>A self-directed offensive security program documented as reusable experience, not just solved flags.</p>
     </div>
     <div class="stats reveal">
-      <div class="stat"><div class="n" data-target="201">0</div><div class="l">Documented debriefs</div></div>
-      <div class="stat"><div class="n" data-target="200" data-suffix="+">0</div><div class="l">Unique challenges</div></div>
-      <div class="stat"><div class="n" data-target="14">0</div><div class="l">Domains covered</div></div>
-      <div class="stat"><div class="n" data-target="25">0</div><div class="l">Hard + insane labs</div></div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></div>
+        <div class="n" data-target="201">0</div><div class="l">Documented debriefs</div>
+      </div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+        <div class="n" data-target="200" data-suffix="+">0</div><div class="l">Unique challenges</div>
+      </div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></div>
+        <div class="n" data-target="14">0</div><div class="l">Domains covered</div>
+      </div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-7z"/></svg></div>
+        <div class="n" data-target="25">0</div><div class="l">Hard + insane labs</div>
+      </div>
     </div>
   </div>
 </section>
@@ -119,16 +141,38 @@ ad <span class="k">6</span> · cloud <span class="k">3</span> …
       <div class="domain"><span class="name">Mobile</span><span class="track"><span class="bar" data-width="1"></span></span><span class="count">1</span></div>
     </div>
 
-    <div class="section-head reveal" style="margin-top:44px">
-      <h2 style="font-size:16px"><span class="num">02.1</span>Difficulty mix</h2>
+    <div class="section-head reveal" style="margin-top:48px">
+      <h2 style="font-size:18px"><span class="num">02.1</span>Difficulty mix</h2>
       <p>201 documented entries: 98 Easy · 63 Medium · 19 Hard · 6 Insane · 15 entry-tier.</p>
     </div>
-    <div class="diff-grid reveal">
-      <div class="diff-card" style="--c: var(--easy)"><div class="k">98</div><div class="d">Easy</div></div>
-      <div class="diff-card" style="--c: var(--medium)"><div class="k">63</div><div class="d">Medium</div></div>
-      <div class="diff-card" style="--c: var(--hard)"><div class="k">19</div><div class="d">Hard</div></div>
-      <div class="diff-card" style="--c: var(--insane)"><div class="k">6</div><div class="d">Insane</div></div>
-      <div class="diff-card" style="--c: var(--amber)"><div class="k">15</div><div class="d">Entry-tier</div></div>
+    <div class="diff-wrap reveal">
+      <div class="diff-stack" aria-hidden="true">
+        <span class="seg easy" style="flex:98"></span>
+        <span class="seg medium" style="flex:63"></span>
+        <span class="seg hard" style="flex:19"></span>
+        <span class="seg insane" style="flex:6"></span>
+        <span class="seg entry" style="flex:15"></span>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-card" style="--c: var(--easy)"><div class="k">98</div><div class="d">Easy</div></div>
+        <div class="diff-card" style="--c: var(--medium)"><div class="k">63</div><div class="d">Medium</div></div>
+        <div class="diff-card" style="--c: var(--hard)"><div class="k">19</div><div class="d">Hard</div></div>
+        <div class="diff-card" style="--c: var(--insane)"><div class="k">6</div><div class="d">Insane</div></div>
+        <div class="diff-card" style="--c: var(--amber)"><div class="k">15</div><div class="d">Entry-tier</div></div>
+      </div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:48px">
+      <h2 style="font-size:18px"><span class="num">02.2</span>Tooling</h2>
+      <p>The toolkit behind the debriefs — recon, exploitation, reversing, and reporting.</p>
+    </div>
+    <div class="tools reveal">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="tool">Burp Suite</span><span class="tool">nuclei</span><span class="tool">ffuf</span><span class="tool">nmap</span><span class="tool">sqlmap</span><span class="tool">Wireshark</span><span class="tool">Ghidra</span><span class="tool">pwntools</span><span class="tool">Foundry</span><span class="tool">BloodHound</span><span class="tool">Certipy</span><span class="tool">Impacket</span><span class="tool">Semgrep</span><span class="tool">UnityPy</span><span class="tool">binwalk</span><span class="tool">Frida</span>
+          <span class="tool">Burp Suite</span><span class="tool">nuclei</span><span class="tool">ffuf</span><span class="tool">nmap</span><span class="tool">sqlmap</span><span class="tool">Wireshark</span><span class="tool">Ghidra</span><span class="tool">pwntools</span><span class="tool">Foundry</span><span class="tool">BloodHound</span><span class="tool">Certipy</span><span class="tool">Impacket</span><span class="tool">Semgrep</span><span class="tool">UnityPy</span><span class="tool">binwalk</span><span class="tool">Frida</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -156,6 +200,7 @@ ad <span class="k">6</span> · cloud <span class="k">3</span> …
 
     <div class="search-row reveal">
       <input class="search" id="tech-search" type="search" placeholder="Search techniques, bug classes, labs…" autocomplete="off">
+      <span class="tech-count" id="tech-count"></span>
     </div>
 
     <div class="grid" id="tech-grid">
