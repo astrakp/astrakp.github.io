@@ -61,70 +61,20 @@
 
     <section class="rsection reveal">
       <h2>Summary</h2>
-      <p>Offensive security researcher focused on web application, API, and cloud trust-boundary flaws. I have submitted findings to production bug bounty programs on HackerOne and Bugcrowd, including unauthenticated GraphQL access leading to account takeover, OAuth PKCE gaps, cross-board IDOR, and source-code/PII disclosure. My work is backed by 200+ documented exploit-development exercises mapped to real-world bug classes, with reproducible PoCs and CVSS-scored reports.</p>
+      <p>Offensive security researcher building depth through a self-directed program of 200+ documented, reproducible labs across 14 domains. Every solved challenge is written up as a debrief covering root cause, exploit path, and the real-world bug class the primitive transfers to. Focus areas include web/API, cloud/IAM, Active Directory, blockchain, crypto, hardware/ICS, and reversing — each backed by working proofs and reproducible notes.</p>
     </section>
 
     <section class="rsection reveal">
-      <h2>Selected Findings</h2>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>Unauthenticated GraphQL mutations → account takeover <span class="cvss crit">CVSS 9.1</span></h3>
-          <span class="when">Critical</span>
-        </div>
-        <div class="where">Livestream marketplace</div>
-        <ul>
-          <li>60+ mutation resolvers reachable with no session; <code>changePassword</code> accepted an arbitrary <code>currentPassword</code>, enabling full account takeover.</li>
-          <li>Also documented unauthenticated user enumeration across a 64M-user surface.</li>
-        </ul>
+      <h2>Lab Program</h2>
+      <p>Self-directed offensive-security program built on documented, reproducible labs. Each entry has a written debrief covering root cause, exploit path, and the real-world bug class the primitive transfers to — turning lab techniques into reusable checklists.</p>
+      <div class="training-stats">
+        <div class="tchip"><b>201</b>documented debriefs</div>
+        <div class="tchip"><b>200+</b>unique challenges</div>
+        <div class="tchip"><b>14</b>domains covered</div>
+        <div class="tchip"><b>25</b>hard + insane labs</div>
       </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>OAuth Authorization Code flow without PKCE <span class="cvss high">CVSS 7.5</span></h3>
-          <span class="when">High</span>
-        </div>
-        <div class="where">Same target</div>
-        <ul>
-          <li>Google/Facebook/Apple flows lacked PKCE; <code>state</code> was static, unsigned base64 JSON.</li>
-          <li>Enabled code interception → token exchange and CSRF account linking.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>Cross-board IDOR in Mattermost Boards</h3>
-          <span class="when">Bugcrowd · P2</span>
-        </div>
-        <div class="where">Bugcrowd</div>
-        <ul>
-          <li><code>sourceBoardID</code> copied files from any board; <code>GetFilePath</code> used a server-wide <code>GetFileInfo</code> lookup, so the board ID did not scope the read.</li>
-          <li>Missing authorization on cross-board file access.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>Cleartax report set — 11 HackerOne submissions</h3>
-          <span class="when">HackerOne</span>
-        </div>
-        <div class="where">Cleartax program</div>
-        <ul>
-          <li>Stored XSS via unauthenticated Sentry event injection (CVE-2024-41656), additional affected DSNs.</li>
-          <li>Subdomain takeover (Demio, SendGrid link branding), S3 <code>READ_ACP</code> exposure, CSP internal-infrastructure leakage, and a GraphQL alias-batching rate-limit gap.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>Source code + PII disclosure <span class="cvss high">CVSS 7.5</span></h3>
-          <span class="when">High</span>
-        </div>
-        <div class="where">hyst.uk</div>
-        <ul>
-          <li>Laravel <code>/artisan</code> served raw PHP source; debug logs and debug mode exposed user PII and the full dependency tree to unauthenticated users.</li>
-        </ul>
-      </div>
+      <p style="margin-top:16px">Coverage: web/API (109), hardware/ICS (28), pwn (11), reversing/gamepwn (11), crypto (8), blockchain (8), Active Directory (6), coding (4), cloud/IAM (3), host priv-esc (3), OSINT (2), quantum (2), and mobile (1).</p>
+      <p style="margin-top:12px">Difficulty mix: 98 Easy, 63 Medium, 19 Hard, 6 Insane, plus 15 entry-tier (Very Easy / Easy–Medium).</p>
     </section>
 
     <section class="rsection reveal">
@@ -138,39 +88,88 @@
         <div class="skill-row"><dt>Forensics / Reversing</dt><dd>Network &amp; memory forensics, malware triage, binary unpacking, client-side secret recovery</dd></div>
         <div class="skill-row"><dt>Hardware / ICS</dt><dd>Modbus/PLC gateways, logic-analyzer capture decoding, PCB/Gerber and side-channel analysis</dd></div>
         <div class="skill-row"><dt>Tooling</dt><dd>Burp Suite, nuclei, ffuf, nmap, sqlmap, BloodHound, Certipy, Impacket, Ghidra, pwntools, Foundry, Semgrep</dd></div>
-        <div class="skill-row"><dt>Reporting</dt><dd>CVSS 3.1, HackerOne/Bugcrowd/Intigriti formats, reproducible PoCs, evidence packaging</dd></div>
+        <div class="skill-row"><dt>Reporting</dt><dd>CVSS 3.1 scoring, reproducible PoCs, debrief writing, evidence packaging</dd></div>
       </dl>
     </section>
 
     <section class="rsection reveal">
-      <h2>Experience</h2>
+      <h2>Selected Lab Techniques</h2>
+
       <div class="entry">
         <div class="entry-top">
-          <h3>Independent Security Researcher</h3>
-          <span class="when">Ongoing</span>
+          <h3>JWT <code>alg:none</code> &amp; OAuth state abuse</h3>
+          <span class="when">Medium</span>
         </div>
-        <div class="where">Bug bounty · HackerOne &amp; Bugcrowd</div>
+        <div class="where">Web / API</div>
         <ul>
-          <li>Submitted 11+ reports to the Cleartax program (HackerOne) spanning XSS, subdomain takeover, cloud misconfiguration, and API abuse.</li>
-          <li>Reported unauthenticated GraphQL mutation access and OAuth PKCE gaps on a production livestream marketplace.</li>
-          <li>Reported cross-board IDOR to Mattermost via Bugcrowd (P2).</li>
-          <li>Disclosed source-code and PII exposure on hyst.uk.</li>
+          <li>If the verifier does not pin accepted algorithms, forge claims with <code>alg:none</code> and an empty signature.</li>
+          <li>Static, unsigned <code>state</code> values enable CSRF and authorization-code interception chains.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <h3>Server Actions SSRF &amp; duplicate-param type confusion</h3>
+          <span class="when">Medium</span>
+        </div>
+        <div class="where">Web / API</div>
+        <ul>
+          <li>Relative <code>redirect()</code> inside a <code>"use server"</code> action resolves against the user-controlled <code>Host</code> header (CVE-2024-34351).</li>
+          <li><code>?id=1&amp;id=2</code> becomes an array in Node/Express, flipping <code>.includes()</code>, regex <code>.test()</code>, and string concatenation.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <h3>Logon-script ACL hijack &amp; ADCS abuse</h3>
+          <span class="when">Hard</span>
+        </div>
+        <div class="where">Active Directory</div>
+        <ul>
+          <li>Writable logon-script or template ACLs on a user/computer object give code execution at next logon.</li>
+          <li>ESC-class certificate-template misconfigurations issue usable certificates for privilege escalation.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <h3><code>abi.encodePacked</code> collisions &amp; delegatecall control</h3>
+          <span class="when">Hard</span>
+        </div>
+        <div class="where">Blockchain</div>
+        <ul>
+          <li>Packed encoding of dynamic types produces hash collisions usable for signature or authorization bypass.</li>
+          <li>User-controlled <code>delegatecall</code> / <code>CREATE</code> addresses turn storage writes into contract takeover.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <h3>RSA shared-prime recovery &amp; biased RNG</h3>
+          <span class="when">Medium</span>
+        </div>
+        <div class="where">Crypto</div>
+        <ul>
+          <li>Recovering a common factor from two moduli, or predicting a biased/truncated RNG, recovers keys without brute force.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <h3>Modbus / PLC gateway abuse</h3>
+          <span class="when">Hard</span>
+        </div>
+        <div class="where">Hardware / ICS</div>
+        <ul>
+          <li>Unauthenticated Modbus register writes and decoded logic-analyzer captures expose control-loop manipulation paths.</li>
         </ul>
       </div>
     </section>
 
     <section class="rsection reveal">
-      <h2>Continuous Training</h2>
-      <p>Self-directed offensive security program built on documented, reproducible labs. Each entry has a written debrief covering root cause, exploit path, and the real-world bug class it transfers to — turning CTF primitives into production checklists.</p>
-      <div class="training-stats">
-        <div class="tchip"><b>201</b>documented debriefs</div>
-        <div class="tchip"><b>200+</b>unique challenges</div>
-        <div class="tchip"><b>14</b>domains covered</div>
-        <div class="tchip"><b>25</b>hard + insane labs</div>
-      </div>
-      <p style="margin-top:16px">Coverage: web/API (109), hardware/ICS (28), pwn (11), reversing/gamepwn (11), crypto (8), blockchain (8), Active Directory (6), coding (4), cloud/IAM (3), host priv-esc (3), OSINT (2), quantum (2), and mobile. Difficulty mix: 98 Easy, 63 Medium, 19 Hard, 6 Insane, plus 15 entry-tier.</p>
-      <p style="margin-top:12px">Example transfers: CSP <code>base-uri</code> gaps, Node array-parameter type confusion, Solidity <code>encodePacked</code> collisions, AD logon-script ACL hijack, JWT <code>alg:none</code> bypass.</p>
-      <p class="resume-note">All work performed in authorized lab environments and private bug bounty programs. Flags, credentials, and user data are omitted.</p>
+      <h2>Method</h2>
+      <p>Each debrief follows the same discipline: confirm the primitive with the smallest possible request; map where validation stops and raw data begins; port the primitive to the real-world bug class it belongs to; then write up root cause and impact precisely enough to reproduce.</p>
+      <p class="resume-note">All work performed in authorized lab environments. Flags, credentials, and user data are omitted.</p>
     </section>
 
   </div>
