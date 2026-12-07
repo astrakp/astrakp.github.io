@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kapil Dabhade (@astrakp) — Security Research Portfolio</title>
+<meta name="description" content="Offensive security research portfolio by Kapil Dabhade (astrakp), backed by 200+ documented hands-on labs across web, cloud, Active Directory, blockchain, crypto, hardware/ICS, forensics, and reversing. Each lab maps an exploit primitive to the real-world bug class it transfers to.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kapil Dabhade (@astrakp) — Security Research Portfolio">
+<meta property="og:description" content="200+ documented hands-on labs across web, cloud, AD, blockchain, crypto, hardware/ICS, forensics, and reversing — each mapped to a real-world bug class.">
+<meta property="og:url" content="https://astrakp.github.io">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kapil Dabhade (@astrakp) — Security Research Portfolio">
+<meta name="twitter:description" content="200+ documented hands-on labs mapped to real-world bug classes.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='18' fill='%23ffb627'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Kapil Dabhade <span class="dot">_</span> <small>astrakp</small></a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#domains">Domains</a>
+      <a href="#techniques">Techniques</a>
+      <a href="#method">Method</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/247564641?v=4" alt="Kapil Dabhade" width="64" height="64" loading="lazy">
+        <span class="eyebrow">Offensive Security · Training Bank</span>
+        <h1>200+ hands-on labs.<br>One transferable <span class="accent">mindset.</span></h1>
+        <p class="lead">
+          Every solved lab is written up as a debrief: root cause, exploit path, and the
+          real-world bug class the primitive transfers to. The result is a technique bank
+          that spans web and API, cloud/IAM, Active Directory, blockchain, crypto,
+          hardware/ICS, forensics, reversing, and more.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#techniques">Explore the technique bank</a>
+          <a class="btn" href="#domains">Browse domains</a>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="bar-top"><i></i><i></i><i></i><span>~/portfolio</span></div>
+        <pre>
+<span class="p">$</span> whoami
+astrakp
+
+<span class="p">$</span> ls memory/labs/*.md | wc -l
+<span class="k">201</span>
+
+<span class="p">$</span> jq '.domains' bank.json
+web <span class="k">109</span> · hardware <span class="k">28</span>
+pwn <span class="k">11</span> · reversing <span class="k">11</span>
+crypto <span class="k">8</span> · blockchain <span class="k">8</span>
+ad <span class="k">6</span> · cloud <span class="k">3</span> …
+
+<span class="p">$</span> cat mindset.txt
+<span class="c">Map the primitive, then ship the debrief.</span>
+        </pre>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">01</span>Overview</h2>
+      <p>A self-directed offensive security program documented as reusable experience, not just solved flags.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="n" data-target="201">0</div><div class="l">Documented debriefs</div></div>
+      <div class="stat"><div class="n" data-target="200" data-suffix="+">0</div><div class="l">Unique challenges</div></div>
+      <div class="stat"><div class="n" data-target="14">0</div><div class="l">Domains covered</div></div>
+      <div class="stat"><div class="n" data-target="25">0</div><div class="l">Hard + insane labs</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="domains">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">02</span>Domains</h2>
+      <p>Distribution of documented labs across the offensive security surface.</p>
+    </div>
+    <div class="domains reveal">
+      <div class="domain"><span class="name">Web / API</span><span class="track"><span class="bar" data-width="100"></span></span><span class="count">109</span></div>
+      <div class="domain"><span class="name">Hardware / ICS</span><span class="track"><span class="bar" data-width="26"></span></span><span class="count">28</span></div>
+      <div class="domain"><span class="name">Pwn</span><span class="track"><span class="bar" data-width="10"></span></span><span class="count">11</span></div>
+      <div class="domain"><span class="name">Reversing / GamePwn</span><span class="track"><span class="bar" data-width="10"></span></span><span class="count">11</span></div>
+      <div class="domain"><span class="name">Crypto</span><span class="track"><span class="bar" data-width="7"></span></span><span class="count">8</span></div>
+      <div class="domain"><span class="name">Blockchain</span><span class="track"><span class="bar" data-width="7"></span></span><span class="count">8</span></div>
+      <div class="domain"><span class="name">Active Directory</span><span class="track"><span class="bar" data-width="6"></span></span><span class="count">6</span></div>
+      <div class="domain"><span class="name">Misc</span><span class="track"><span class="bar" data-width="5"></span></span><span class="count">5</span></div>
+      <div class="domain"><span class="name">Coding</span><span class="track"><span class="bar" data-width="4"></span></span><span class="count">4</span></div>
+      <div class="domain"><span class="name">Cloud / IAM</span><span class="track"><span class="bar" data-width="3"></span></span><span class="count">3</span></div>
+      <div class="domain"><span class="name">Host / PrivEsc</span><span class="track"><span class="bar" data-width="3"></span></span><span class="count">3</span></div>
+      <div class="domain"><span class="name">OSINT</span><span class="track"><span class="bar" data-width="2"></span></span><span class="count">2</span></div>
+      <div class="domain"><span class="name">Quantum</span><span class="track"><span class="bar" data-width="2"></span></span><span class="count">2</span></div>
+      <div class="domain"><span class="name">Mobile</span><span class="track"><span class="bar" data-width="1"></span></span><span class="count">1</span></div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:44px">
+      <h2 style="font-size:16px"><span class="num">02.1</span>Difficulty mix</h2>
+      <p>201 documented entries: 98 Easy · 63 Medium · 19 Hard · 6 Insane · 15 entry-tier.</p>
+    </div>
+    <div class="diff-grid reveal">
+      <div class="diff-card" style="--c: var(--easy)"><div class="k">98</div><div class="d">Easy</div></div>
+      <div class="diff-card" style="--c: var(--medium)"><div class="k">63</div><div class="d">Medium</div></div>
+      <div class="diff-card" style="--c: var(--hard)"><div class="k">19</div><div class="d">Hard</div></div>
+      <div class="diff-card" style="--c: var(--insane)"><div class="k">6</div><div class="d">Insane</div></div>
+      <div class="diff-card" style="--c: var(--amber)"><div class="k">15</div><div class="d">Entry-tier</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="techniques">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">03</span>Technique bank</h2>
+      <p>Representative primitives from the debriefs. Each card is the transferable lesson — the part that applies to a real target, not the CTF wrapper.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="web">Web / API</button>
+      <button class="chip" data-filter="cloud">Cloud / IAM</button>
+      <button class="chip" data-filter="ad">Active Directory</button>
+      <button class="chip" data-filter="blockchain">Blockchain</button>
+      <button class="chip" data-filter="crypto">Crypto</button>
+      <button class="chip" data-filter="hardware">Hardware / ICS</button>
+      <button class="chip" data-filter="forensics">Forensics</button>
+      <button class="chip" data-filter="rev">Reversing / Pwn</button>
+      <button class="chip" data-filter="osint">OSINT / Mobile</button>
+      <button class="chip" data-filter="quantum">Quantum</button>
+    </div>
+
+    <div class="search-row reveal">
+      <input class="search" id="tech-search" type="search" placeholder="Search techniques, bug classes, labs…" autocomplete="off">
+    </div>
+
+    <div class="grid" id="tech-grid">
+
+      <!-- WEB -->
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
+        <h3>Next.js Server Actions → SSRF</h3>
+        <p>Relative <code>redirect()</code> inside a <code>"use server"</code> action resolves against the user-controlled <code>Host</code> header (CVE-2024-34351). Grep <code>redirect(</code> in server-action files.</p>
+        <div class="lab"><code>doxpit</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
+        <h3>Duplicate query params = type confusion</h3>
+        <p><code>?id=1&amp;id=2</code> becomes an array in Node/Express, flipping <code>.includes()</code>, regex <code>.test()</code>, and string concatenation. Validate types, not just values.</p>
+        <div class="lab"><code>nextpath</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
+        <h3>JWT <code>alg:none</code> bypass</h3>
+        <p>If the verifier does not pin accepted algorithms, forge any claims with <code>alg:none</code> and an empty signature. Send the token before touching the UI.</p>
+        <div class="lab"><code>jauth-alg-none</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
+        <h3>CSP: audit what is missing</h3>
+        <p>A nonce-locked <code>script-src</code> still falls to HTML injection when <code>base-uri</code> is absent. Diff the reflected CSP against the OWASP minimums.</p>
+        <div class="lab"><code>rootme-csp-colorizer-ch62</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff hard">Hard</span></div>
+        <h3>Email header injection</h3>
+        <p><code>\nHeader : value</code> with a space before the colon slips past naive embedded-header regexes and is still parsed as a real header by mail parsers.</p>
+        <div class="lab"><code>secure-email-service</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
+        <h3>Blind XPath injection</h3>
+        <p><code>contains()</code>, <code>substring()</code>, and <code>string-length()</code> turn an XPath auth check into a boolean extraction oracle — same shape as blind SQLi.</p>
+        <div class="lab"><code>xmarks-spot</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff hard">Hard</span></div>
+        <h3>Backslash traversal + SSTI</h3>
+        <p><code>url_fix()</code> normalizes <code>\</code> to <code>/</code>, a 128-char filename cutoff keeps the payload out of the URL, and <code>request.args</code> supplies the blocked underscores.</p>
+        <div class="lab"><code>notepad-pico</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff hard">Hard</span></div>
+        <h3>Proxy canonicalization trust gap</h3>
+        <p>Traefik rewrites <code>;</code> to <code>&amp;</code>, so the backend parses a different query string than the layer that validated it. Test <code>;</code>-overrides and duplicate-param last-wins.</p>
+        <div class="lab"><code>msfroggenerator2</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
+        <h3>Flask sessions are signed, not encrypted</h3>
+        <p><code>base64url → zlib → JSON</code> is fully readable by the client. Never put OTPs, flags, or roles in a Flask session cookie.</p>
+        <div class="lab"><code>foggy-cliff-otp</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
+        <h3>Denylist SQLi is bypassable by construction</h3>
+        <p>Each round swapped one blocked primitive for an equivalent (comment → <code>;</code> → <code>||</code> → omit). Parameterized queries are the only real fix.</p>
+        <div class="lab"><code>web-gauntlet-5-round-sqli</code></div>
+      </article>
+
+      <article class="tech" data-domain="web">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff easy">Easy</span></div>
+        <h3>Unquoted exec interpolation</h3>
+        <p><code>child_process.exec</code> with template strings containing request data is direct RCE. Trace every boundary where user input reaches a shell.</p>
+        <div class="lab"><code>caas-cowsay-cmd-injection</code></div>
+      </article>
+
+      <!-- CLOUD -->
+      <article class="tech" data-domain="cloud">
+        <div class="tech-top"><span class="badge cloud">Cloud / IAM</span><span class="diff easy">Easy</span></div>
+        <h3>Anonymous cloud credentials</h3>
+        <p>Free / no-account features often mint Cognito, Firebase, or STS credentials. Mint them, then enumerate what the role can actually do — never trust the UI as the authz boundary.</p>
+        <div class="lab"><code>complimentary</code></div>
+      </article>
+
+      <article class="tech" data-domain="cloud">
+        <div class="tech-top"><span class="badge cloud">Cloud / IAM</span><span class="diff medium">Medium</span></div>
+        <h3>Kubelet bypasses RBAC on exec</h3>
+        <p>A service account with <code>nodes/proxy</code> can WebSocket-exec into any pod even without <code>create pods/exec</code>. Audit SAs for that permission.</p>
+        <div class="lab"><code>fireflow</code></div>
+      </article>
+
+      <article class="tech" data-domain="cloud">
+        <div class="tech-top"><span class="badge cloud">Cloud / IAM</span><span class="diff medium">Medium</span></div>
+        <h3>Literal-address blocklists fail on DNS</h3>
+        <p>Validate every resolved address against loopback, unspecified, link-local, multicast, and private ranges — and connect to the same address you validated.</p>
+        <div class="lab"><code>htb-proxy</code></div>
+      </article>
+
+      <!-- ACTIVE DIRECTORY -->
+      <article class="tech" data-domain="ad">
+        <div class="tech-top"><span class="badge ad">Active Directory</span><span class="diff hard">Hard</span></div>
+        <h3>Logon-script ACL hijack</h3>
+        <p><code>WriteProperty</code> on <code>Script-Path</code> lets you hijack a logon script in SYSVOL — a real edge BloodHound may not surface.</p>
+        <div class="lab"><code>garfield</code></div>
+      </article>
+
+      <article class="tech" data-domain="ad">
+        <div class="tech-top"><span class="badge ad">Active Directory</span><span class="diff medium">Medium</span></div>
+        <h3>Match the principal to the ACL</h3>
+        <p>Most AD privesc failures are principal mismatches, not technique. Decode the SDDL and match the trustee SID before building any object-based attack.</p>
+        <div class="lab"><code>checkpoint</code></div>
+      </article>
+
+      <article class="tech" data-domain="ad">
+        <div class="tech-top"><span class="badge ad">Active Directory</span><span class="diff hard">Hard</span></div>
+        <h3>DCOM when ACLs are exhausted</h3>
+        <p><code>MMC20.Application</code> / <code>ShellWindows</code> can grant execution even when the account holds no AD write anywhere. Enumerate local execution primitives too.</p>
+        <div class="lab"><code>scaffold</code></div>
+      </article>
+
+      <article class="tech" data-domain="ad">
+        <div class="tech-top"><span class="badge ad">Active Directory</span><span class="diff insane">Insane</span></div>
+        <h3>Cross-realm AP-REQ <code>crealm</code></h3>
+        <p>The <code>crealm</code> must be the user's realm, not the service's. Certificate tooling can silently pick the wrong one and return <code>KRB_AP_ERR</code>.</p>
+        <div class="lab"><code>pingpong</code></div>
+      </article>
+
+      <!-- BLOCKCHAIN -->
+      <article class="tech" data-domain="blockchain">
+        <div class="tech-top"><span class="badge blockchain">Blockchain</span><span class="diff easy">Easy</span></div>
+        <h3><code>abi.encodePacked</code> collisions</h3>
+        <p>Two dynamic arguments encode identically, so any <code>keccak256</code> or mapping key built from them is forgeable. One of the highest-yield Solidity patterns.</p>
+        <div class="lab"><code>not-a-democratic-election</code></div>
+      </article>
+
+      <article class="tech" data-domain="blockchain">
+        <div class="tech-top"><span class="badge blockchain">Blockchain</span><span class="diff medium">Medium</span></div>
+        <h3>Deterministic CREATE addresses</h3>
+        <p>Grind the deployer nonce until the CREATE address matches a target, then plant code there. Always check <code>delegatecall</code> targets derived from CREATE.</p>
+        <div class="lab"><code>htb-portal-noncense</code></div>
+      </article>
+
+      <article class="tech" data-domain="blockchain">
+        <div class="tech-top"><span class="badge blockchain">Blockchain</span><span class="diff medium">Medium</span></div>
+        <h3>Pre-0.8 integer overflow</h3>
+        <p>Any <code>uint32</code> counter incremented in a loop wraps without SafeMath. Trigger it to reset a bid, floor, or access counter.</p>
+        <div class="lab"><code>htb-false-bidding</code></div>
+      </article>
+
+      <article class="tech" data-domain="blockchain">
+        <div class="tech-top"><span class="badge blockchain">Blockchain</span><span class="diff medium">Medium</span></div>
+        <h3><code>private</code> is not secret on-chain</h3>
+        <p>All storage is readable via <code>eth_getStorageAt</code>. <code>private</code> only blocks other contracts — never use it for access control.</p>
+        <div class="lab"><code>htb-magic-vault</code></div>
+      </article>
+
+      <!-- CRYPTO -->
+      <article class="tech" data-domain="crypto">
+        <div class="tech-top"><span class="badge crypto">Crypto</span><span class="diff medium">Medium</span></div>
+        <h3>Textbook RSA is multiplicative</h3>
+        <p><code>sign(a)·sign(b) mod n = sign(a·b)</code>. Test any signing oracle that hashes nothing: sign 2, 3, 6 and check the product.</p>
+        <div class="lab"><code>htb-mysterybox</code></div>
+      </article>
+
+      <article class="tech" data-domain="crypto">
+        <div class="tech-top"><span class="badge crypto">Crypto</span><span class="diff easy">Easy</span></div>
+        <h3>Hash length extension</h3>
+        <p><code>hash(secret‖message)</code> lets you append <code>&amp;isLoggedIn=True</code> given only the digest and the secret length — no key recovery needed.</p>
+        <div class="lab"><code>protein-cookies</code></div>
+      </article>
+
+      <article class="tech" data-domain="crypto">
+        <div class="tech-top"><span class="badge crypto">Crypto</span><span class="diff medium">Medium</span></div>
+        <h3>Biased RNG is an oracle</h3>
+        <p>Replacing <code>0x00</code> with <code>0xff</code> makes one value impossible and another twice as likely — leaking a mixed-in secret by elimination.</p>
+        <div class="lab"><code>htb-broken-decryptor</code></div>
+      </article>
+
+      <article class="tech" data-domain="crypto">
+        <div class="tech-top"><span class="badge crypto">Crypto</span><span class="diff medium">Medium</span></div>
+        <h3>Smooth group order → Pohlig–Hellman</h3>
+        <p>If <code>#G</code> factors into small primes, a published <code>Q = d·G</code> exposes the scalar <code>d</code>. Don't assume ECDLP is always hard.</p>
+        <div class="lab"><code>htb-birds-of-randomness</code></div>
+      </article>
+
+      <!-- HARDWARE / ICS -->
+      <article class="tech" data-domain="hardware">
+        <div class="tech-top"><span class="badge hardware">Hardware / ICS</span><span class="diff easy">Easy</span></div>
+        <h3>Unauthenticated protocol bridge</h3>
+        <p>A gateway that re-frames attacker bytes into Modbus, DNP3, S7comm, BACnet, or serial CLI requests without an identity check is an authz bypass — not "just a protocol".</p>
+        <div class="lab"><code>htb-factory-ics</code></div>
+      </article>
+
+      <article class="tech" data-domain="hardware">
+        <div class="tech-top"><span class="badge hardware">Hardware / ICS</span><span class="diff medium">Medium</span></div>
+        <h3>MQTT ACL bypass</h3>
+        <p>Mosquitto ≤1.4.11 pattern ACLs are bypassed with <code>#</code> or <code>+</code> in the client id or username (CVE-2017-7650). <code>$SYS</code> logs leak client ids.</p>
+        <div class="lab"><code>htb-bounty-head</code></div>
+      </article>
+
+      <article class="tech" data-domain="hardware">
+        <div class="tech-top"><span class="badge hardware">Hardware / ICS</span><span class="diff medium">Medium</span></div>
+        <h3>Logic captures are often ADC samples</h3>
+        <p>Derive bit timing from run lengths. A repeated byte pattern may be the high/low halves of 16-bit samples, not RLE. Validate against a known-good frame.</p>
+        <div class="lab"><code>htb-outrun</code></div>
+      </article>
+
+      <article class="tech" data-domain="hardware">
+        <div class="tech-top"><span class="badge hardware">Hardware / ICS</span><span class="diff medium">Medium</span></div>
+        <h3>Measurements are side channels</h3>
+        <p>Any endpoint returning timing, power, EM, size, or error position is a key-extraction oracle (CWE-203 / CWE-1300). Most real cases are timing and response-size leaks.</p>
+        <div class="lab"><code>htb-project-power</code></div>
+      </article>
+
+      <article class="tech" data-domain="hardware">
+        <div class="tech-top"><span class="badge hardware">Hardware / ICS</span><span class="diff easy">Easy</span></div>
+        <h3>Reverse the capture format, don't convert it</h3>
+        <p>Self-validating invariants (RLE runs must sum to the chunk period) prove a parser is correct before decoding vendor telemetry containers.</p>
+        <div class="lab"><code>debug</code></div>
+      </article>
+
+      <!-- FORENSICS -->
+      <article class="tech" data-domain="forensics">
+        <div class="tech-top"><span class="badge forensics">Forensics</span><span class="diff hard">Hard</span></div>
+        <h3>Find the key exchange first</h3>
+        <p>In encrypted C2, decrypt the RSA/key-exchange message before touching the payload. Parse BCRYPT/CAPI blobs structurally (RSA2 magic), not with <code>strings</code>.</p>
+        <div class="lab"><code>acknowledge-the-corn</code></div>
+      </article>
+
+      <article class="tech" data-domain="forensics">
+        <div class="tech-top"><span class="badge forensics">Forensics</span><span class="diff hard">Hard</span></div>
+        <h3>One garbled block means wrong IV</h3>
+        <p>A single corrupted AES block followed by clean text usually means the IV is wrong, not the key. Verify flags against the payoff path.</p>
+        <div class="lab"><code>htb-windows-infinity-edge</code></div>
+      </article>
+
+      <article class="tech" data-domain="forensics">
+        <div class="tech-top"><span class="badge forensics">Forensics</span><span class="diff medium">Medium</span></div>
+        <h3>Firmware is a filesystem</h3>
+        <p>binwalk / JFFS2 extraction recovers root hashes, PPPoE credentials, SSIDs, and WPA keys. Diff against the upstream open-source revision to localize tampering.</p>
+        <div class="lab"><code>silicon-data-sleuthing</code></div>
+      </article>
+
+      <article class="tech" data-domain="forensics">
+        <div class="tech-top"><span class="badge forensics">Forensics</span><span class="diff hard">Hard</span></div>
+        <h3>Hardcoded secrets in implants</h3>
+        <p><code>strings</code> the implant, decrypt one captured auth frame against the <code>.data</code> constant, then grep the decrypted session for next-stage secrets before brute-forcing.</p>
+        <div class="lab"><code>htb-masks-off</code></div>
+      </article>
+
+      <!-- REVERSING / PWN -->
+      <article class="tech" data-domain="rev">
+        <div class="tech-top"><span class="badge rev">Reversing / Pwn</span><span class="diff easy">Easy</span></div>
+        <h3>Read the whole <code>.text</code> for gadgets</h3>
+        <p>Leak <code>puts@GOT</code>, compute the libc base, ret2libc <code>system("/bin/sh")</code>, and return to <code>_start</code> for a second stage.</p>
+        <div class="lab"><code>htb-restaurant</code></div>
+      </article>
+
+      <article class="tech" data-domain="rev">
+        <div class="tech-top"><span class="badge rev">Reversing / Pwn</span><span class="diff easy">Easy</span></div>
+        <h3>Recover dispatch tables programmatically</h3>
+        <p>A position-indexed function-pointer table with one constant per target: order is the secret. Parse it in two passes; never rebuild it by eye.</p>
+        <div class="lab"><code>dont-panic</code></div>
+      </article>
+
+      <article class="tech" data-domain="rev">
+        <div class="tech-top"><span class="badge rev">Reversing / Pwn</span><span class="diff medium">Medium</span></div>
+        <h3><code>memfrob</code> is just XOR 0x2a</h3>
+        <p><code>mmap(PROT_EXEC)</code> + <code>memcpy</code> from <code>.text</code> is a self-unpacking stub. The same pattern shows up in packed JS and native loaders.</p>
+        <div class="lab"><code>satellite-hijack</code></div>
+      </article>
+
+      <article class="tech" data-domain="rev">
+        <div class="tech-top"><span class="badge rev">Reversing / Pwn</span><span class="diff easy">Easy</span></div>
+        <h3>Unity assets are fully reversible</h3>
+        <p>ilspycmd for <code>Assembly-CSharp.dll</code>, UnityPy for levels and shared assets. Never run a game binary you can read offline.</p>
+        <div class="lab"><code>htb-infinite-doge</code></div>
+      </article>
+
+      <!-- OSINT / MOBILE -->
+      <article class="tech" data-domain="osint">
+        <div class="tech-top"><span class="badge osint">OSINT / Mobile</span><span class="diff easy">Easy</span></div>
+        <h3>Read the JS bundle first</h3>
+        <p>SPAs ship endpoints, secrets, and even challenge data client-side. <code>grep</code> for <code>api/</code>, addresses, and tool names before touching the UI.</p>
+        <div class="lab"><code>follow-the-money</code></div>
+      </article>
+
+      <article class="tech" data-domain="osint">
+        <div class="tech-top"><span class="badge osint">OSINT / Mobile</span><span class="diff easy">Easy</span></div>
+        <h3>Vite dev server in production</h3>
+        <p>Dev servers leak <code>src/</code>, <code>/@vite/client</code>, and sourcemaps. Serve only the built <code>dist/</code>; never run <code>vite dev</code> in prod.</p>
+        <div class="lab"><code>webvault-time-machine</code></div>
+      </article>
+
+      <article class="tech" data-domain="osint">
+        <div class="tech-top"><span class="badge osint">OSINT / Mobile</span><span class="diff easy">Easy</span></div>
+        <h3>Unencrypted Android backups</h3>
+        <p><code>adb backup</code> output is a full source + secrets + PII dump: prefs, manifests, SQLite DBs, tokens (CWE-312 / CWE-522).</p>
+        <div class="lab"><code>htb-cat</code></div>
+      </article>
+
+      <article class="tech" data-domain="osint">
+        <div class="tech-top"><span class="badge osint">OSINT / Mobile</span><span class="diff easy">Easy</span></div>
+        <h3>Client-side AES is recoverable</h3>
+        <p>An embedded key plus split ciphertext is a static-analysis problem: read the caller to find the live key index, reconstruct it, decrypt.</p>
+        <div class="lab"><code>apkey</code></div>
+      </article>
+
+      <!-- QUANTUM -->
+      <article class="tech" data-domain="quantum">
+        <div class="tech-top"><span class="badge quantum">Quantum</span><span class="diff easy">Easy</span></div>
+        <h3>Negative index validation bypass</h3>
+        <p><code>if x == 0</code> checks are bypassed with <code>-1</code> wherever negative indices wrap to the end. Use range checks (<code>0 &lt;= i &lt; n</code>) instead of equality blacklists.</p>
+        <div class="lab"><code>qlotto</code></div>
+      </article>
+
+      <article class="tech" data-domain="quantum">
+        <div class="tech-top"><span class="badge quantum">Quantum</span><span class="diff easy">Easy</span></div>
+        <h3>Bit ordering kills one-shot exploits</h3>
+        <p>Re-derive endianness and bit ordering from authoritative evidence (local seeded proof or source) before spending a one-minute, one-attempt validation.</p>
+        <div class="lab"><code>noisy-vault</code></div>
+      </article>
+
+    </div>
+    <div class="empty" id="tech-empty">No techniques match that filter. Try another domain or clear the search.</div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">04</span>Method</h2>
+      <p>How the lab bank turns into transferable judgment.</p>
+    </div>
+    <div class="method-grid reveal">
+      <div class="method">
+        <h3>Reproduce, don't assume</h3>
+        <p>Confirm the primitive with the smallest possible request before building a chain. A working PoC beats a convincing theory every time.</p>
+      </div>
+      <div class="method">
+        <h3>Map the trust boundary</h3>
+        <p>Find where validation stops and raw data starts — parent vs child process, proxy vs origin, client vs server. Bugs live on the seam.</p>
+      </div>
+      <div class="method">
+        <h3>Port the primitive</h3>
+        <p>Every debrief ends with the real-world class it belongs to. A CTF trick is only valuable once it becomes a checklist item for a production target.</p>
+      </div>
+      <div class="method">
+        <h3>Write the debrief</h3>
+        <p>Documenting root cause and impact forces precision. The technique bank is the compounding output of that discipline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">05</span>Contact</h2>
+      <p>Open to security research, bug bounty collaboration, and application security work.</p>
+    </div>
+    <div class="contact-card reveal">
+      <p>Offensive security researcher building depth across web, cloud, and low-level systems. Open to research collaboration and application security work. The full debrief bank and tooling live on GitHub.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="https://github.com/astrakp" target="_blank" rel="noopener">GitHub @astrakp</a>
+        <a class="btn" href="mailto:your.email@example.com">Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Kapil Dabhade · Security Research</span>
+    <span class="warn">All work performed in authorized lab environments. Flags, credentials, and user data are omitted.</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
