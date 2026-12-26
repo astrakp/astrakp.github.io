@@ -84,10 +84,10 @@ Authorization boundaries · security automation</span>
 <span class="k">vuln-aws-lab</span>   <span class="c"># cloud security lab</span>
 
 <span class="p">$</span> authz-diff --spec api.json --roles roles.json --dry-run
-<span class="k">16</span> planned requests · <span class="k">0</span> sent <span class="c">(safe by default)</span>
+<span class="k">12</span> planned requests · <span class="k">0</span> sent <span class="c">(safe by default)</span>
 
 <span class="p">$</span> pytest -q
-<span class="k">19 passed</span> · <span class="k">3/3 TP, 0 FP</span><span class="cursor"></span>
+<span class="k">20 passed</span> · <span class="k">3/3 TP, 0 FP</span><span class="cursor"></span>
         </pre>
       </div>
     </div>
@@ -113,7 +113,7 @@ Authorization boundaries · security automation</span>
         </div>
       </div>
       <div class="featured-metrics">
-        <div><b>19</b><span>tests passing</span></div>
+        <div><b>20</b><span>tests passing</span></div>
         <div><b>4</b><span>CI Python versions</span></div>
         <div><b>3/3</b><span>flaws detected</span></div>
         <div><b>0%</b><span>false positives</span></div>
@@ -162,7 +162,7 @@ Authorization boundaries · security automation</span>
       </div>
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div class="n" data-target="18">18</div><div class="l">Automated tests (authz-diff)</div>
+        <div class="n" data-target="20">20</div><div class="l">Automated tests (authz-diff)</div>
       </div>
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.3 6.3 2.8 2.8"/><path d="M2 12h4"/><path d="m6.3 17.7 2.8-2.8"/><path d="M12 22v-4"/><path d="m17.7 17.7-2.8-2.8"/><path d="M22 12h-4"/><path d="m17.7 6.3-2.8 2.8"/></svg></div>
@@ -211,7 +211,7 @@ Authorization boundaries · security automation</span>
           <ul class="checklist">
             <li>Safe-by-default: <code>--dry-run</code>, <code>--max-requests</code>, <code>--only-methods</code>, TLS verification on.</li>
             <li>Machine + human output: JSON, Markdown, HTML; <code>--fail-on</code> for CI gating.</li>
-            <li>Automated tests (15) and GitHub Actions CI across Python 3.10–3.13.</li>
+            <li>Automated tests (20) and GitHub Actions CI across Python 3.10–3.13.</li>
             <li>Zero runtime dependencies (stdlib) for easy, auditable use.</li>
           </ul>
         </div>
@@ -283,7 +283,7 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
     </div>
 
     <div class="stats reveal">
-      <div class="stat"><div class="ico">✓</div><div class="n">19</div><div class="l">Automated tests</div></div>
+      <div class="stat"><div class="ico">✓</div><div class="n">20</div><div class="l">Automated tests</div></div>
       <div class="stat"><div class="ico">CI</div><div class="n">4</div><div class="l">Python versions in CI</div></div>
       <div class="stat"><div class="ico">30</div><div class="n">30</div><div class="l">Benchmark requests</div></div>
       <div class="stat"><div class="ico">~2ms</div><div class="n">~2ms</div><div class="l">In-process execution</div></div>
@@ -313,7 +313,7 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
     <div class="evidence-box reveal">
       <h4>Reproduce it</h4>
       <pre><code>cd authz-diff
-PYTHONPATH=. pytest -q                  # 19 passed
+PYTHONPATH=. pytest -q                  # 20 passed
 PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></pre>
       <h4>Known limitations</h4>
       <ul class="checklist muted">
