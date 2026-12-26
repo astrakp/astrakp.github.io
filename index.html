@@ -85,7 +85,7 @@ Authorization boundaries · security automation</span>
 <span class="k">16</span> planned requests · <span class="k">0</span> sent <span class="c">(safe by default)</span>
 
 <span class="p">$</span> pytest -q
-<span class="k">15 passed</span> <span class="c">(CI: py3.10-3.13)</span><span class="cursor"></span>
+<span class="k">18 passed</span> · <span class="k">benchmark 3/3, 0 FP</span><span class="cursor"></span>
         </pre>
       </div>
     </div>
@@ -103,11 +103,11 @@ Authorization boundaries · security automation</span>
     <div class="stats reveal">
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="M8 6 2 12l6 6"/><path d="m13 4-2 16"/></svg></div>
-        <div class="n" data-target="2">0</div><div class="l">Public security projects</div>
+        <div class="n" data-target="3">0</div><div class="l">Technical case studies</div>
       </div>
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div class="n" data-target="15">0</div><div class="l">Automated tests (authz-diff)</div>
+        <div class="n" data-target="18">0</div><div class="l">Automated tests (authz-diff)</div>
       </div>
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.3 6.3 2.8 2.8"/><path d="M2 12h4"/><path d="m6.3 17.7 2.8-2.8"/><path d="M12 22v-4"/><path d="m17.7 17.7-2.8-2.8"/><path d="M22 12h-4"/><path d="m17.7 6.3-2.8 2.8"/></svg></div>
@@ -262,17 +262,18 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
 
       <article class="research-card">
         <div class="card-top">
-          <span class="badge ad">Research Note</span>
-          <span class="status-pill wip">In progress</span>
+          <span class="badge web">Case Study</span>
+          <span class="status-pill done">Published</span>
         </div>
-        <h3>Multi-tenant authorization failure patterns (API)</h3>
-        <p>A structured write-up of object/tenant boundary failures: IDOR/BOLA, tenant-id trust, role-mismatch, and state-changing endpoints — with a reproducible test matrix.</p>
+        <h3>Multi-tenant authorization failures: threat model &amp; detection</h3>
+        <p>Reproducible two-tenant API with 3 labeled authorization flaws (cross-tenant BOLA, missing-auth enumeration, state-changing IDOR) and 3 secure controls, tested across 5 identities.</p>
         <ul class="mini">
-          <li><strong>Planned:</strong> threat model, vulnerable/secure fixtures, evidence, remediation checklist.</li>
-          <li><strong>Status:</strong> being built on top of the authz-diff test corpus.</li>
+          <li><strong>Contains:</strong> threat model, root cause, repro, evidence, impact, remediation, limitations.</li>
+          <li><strong>Measured:</strong> 100% detection (3/3), 0% false positives (0/3) over 30 requests, CI-enforced.</li>
         </ul>
         <div class="card-links">
-          <span class="text-link muted">Full write-up: coming soon</span>
+          <a class="text-link" href="https://github.com/astrakp/authz-diff/blob/main/docs/research/multi-tenant-authorization.md" target="_blank" rel="noopener">Read case study ↗</a>
+          <a class="text-link" href="https://github.com/astrakp/authz-diff/blob/main/docs/research/benchmark-results.json" target="_blank" rel="noopener">Results ↗</a>
         </div>
       </article>
     </div>
