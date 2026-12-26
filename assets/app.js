@@ -60,14 +60,51 @@
   var count = document.getElementById('tech-count');
   var total = cards.length;
   var activeDomain = 'all';
+  var selects = [
+    ['f-vuln', 'data-vuln'],
+    ['f-tech', 'data-technology'],
+    ['f-diff', 'data-difficulty'],
+    ['f-domain', 'data-domain'],
+    ['f-source', 'data-source']
+  ].map(function (pair) { return [document.getElementById(pair[0]), pair[1]]; });
+
+  cards.forEach(function (card) {
+    if (!card.getAttribute('data-difficulty')) {
+      var d = card.querySelector('.diff');
+      if (d) card.setAttribute('data-difficulty', d.className.split(' ').pop());
+    }
+    if (!card.getAttribute('data-technology')) {
+      var t = card.textContent.toLowerCase();
+      card.setAttribute('data-technology',
+        t.indexOf('next.js') !== -1 || t.indexOf('express') !== -1 ? 'node' :
+        t.indexOf('flask') !== -1 || t.indexOf('python') !== -1 ? 'python' :
+        t.indexOf('jwt') !== -1 ? 'jwt' :
+        card.getAttribute('data-domain') === 'cloud' ? 'aws' : 'http');
+    }
+    if (!card.getAttribute('data-vuln')) {
+      var text = card.textContent.toLowerCase();
+      card.setAttribute('data-vuln',
+        text.indexOf('bola') !== -1 || text.indexOf('idor') !== -1 || text.indexOf('iam') !== -1 ? 'authorization' :
+        text.indexOf('ssrf') !== -1 ? 'ssrf' :
+        text.indexOf('jwt') !== -1 || text.indexOf('otp') !== -1 ? 'auth' :
+        text.indexOf('sqli') !== -1 || text.indexOf('xpath') !== -1 || text.indexOf('ssti') !== -1 || text.indexOf('injection') !== -1 ? 'injection' : 'parsing');
+    }
+    if (!card.getAttribute('data-source')) {
+      card.setAttribute('data-source', card.querySelector('.lab') ? 'lab' : 'research');
+    }
+  });
 
   function apply() {
     var q = (search && search.value || '').trim().toLowerCase();
     var visible = 0;
     cards.forEach(function (card) {
       var domainOk = activeDomain === 'all' || card.getAttribute('data-domain') === activeDomain;
+      var selectOk = selects.every(function (pair) {
+        var el = pair[0], attr = pair[1];
+        return !el || el.value === 'all' || card.getAttribute(attr) === el.value;
+      });
       var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-      var show = domainOk && textOk;
+      var show = domainOk && selectOk && textOk;
       card.style.display = show ? '' : 'none';
       if (show) visible++;
     });
@@ -84,34 +121,15 @@
     });
   });
   if (search) search.addEventListener('input', apply);
+  selects.forEach(function (pair) { if (pair[0]) pair[0].addEventListener('change', apply); });
   apply();
 
-  /* ---- Stat counters ---- */
-  var stats = Array.prototype.slice.call(document.querySelectorAll('[data-target]'));
-  function animate(el) {
-    var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+  /* ---- Stat counters: always render final value (no zero flash, JS-off safe) ---- */
+  document.querySelectorAll('[data-target]').forEach(function (el) {
+    var target = el.getAttribute('data-target');
     var suffix = el.getAttribute('data-suffix') || '';
-    var start = null;
-    var dur = 1100;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.4 });
-    stats.forEach(function (s) { io.observe(s); });
-  } else {
-    stats.forEach(animate);
-  }
+    if (target !== null) el.textContent = String(target) + suffix;
+  });
 
   /* ---- Domain bars fill on reveal ---- */
   var bars = Array.prototype.slice.call(document.querySelectorAll('.bar[data-width]'));
@@ -143,4 +161,65 @@
   /* ---- Footer year ---- */
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* ---- Interactive authz-diff demo (real benchmark output) ---- */
+(function () {
+  var el = document.getElementById('demo-data');
+  var sel = document.getElementById('demo-endpoint');
+  var out = document.getElementById('demo-console');
+  var rolesEl = document.getElementById('demo-roles');
+  var findingEl = document.getElementById('demo-finding');
+  var replayBtn = document.getElementById('demo-replay');
+  if (!el || !sel || !out || !rolesEl || !findingEl) return;
+  var data;
+  try { data = JSON.parse(el.textContent); } catch (e) { return; }
+  var roleOrder = ['anon', 'alice', 'bob', 'carol', 'dave'];
+  var timers = [];
+
+  function render(name, step) {
+    timers.forEach(clearTimeout);
+    timers = [];
+    var d = data[name];
+    if (!d) return;
+    var shown = typeof step === 'number' ? step + 1 : roleOrder.length;
+    out.textContent = '';
+    function line(text, cls) {
+      var s = document.createElement('span');
+      if (cls) s.className = cls;
+      s.textContent = text + '\n';
+      out.appendChild(s);
+    }
+    line('$ authz-diff --spec examples/multitenant_spec.json --roles examples/multitenant_roles.json', 'p');
+    line('  ' + d.method + ' ' + d.path + '  [' + d.status.replace('_', ' ') + ']', 'c');
+    roleOrder.slice(0, shown).forEach(function (r) {
+      var code = d.responses[r];
+      line('  ' + r.padEnd(6) + ' -> HTTP ' + code + (code >= 200 && code < 300 ? '  2xx' : '  denied'), code < 300 ? 'k' : 'c');
+    });
+    if (shown === roleOrder.length) {
+      line('  evidence: ' + (d.evidence.length ? d.evidence.join(', ') : 'none') , 'c');
+      line('  kinds:    ' + (d.observed.length ? d.observed.join(', ') : 'no authorization gap'), d.observed.length ? 'k' : 'c');
+    }
+    rolesEl.innerHTML = '';
+    roleOrder.forEach(function (r, i) {
+      var chip = document.createElement('span');
+      var code = d.responses[r];
+      chip.className = 'role-chip ' + (i < shown ? (code < 300 ? 'ok' : 'denied') : 'pending');
+      chip.textContent = r + ' ' + (i < shown ? code : '···');
+      rolesEl.appendChild(chip);
+    });
+    findingEl.textContent = shown === roleOrder.length
+      ? (d.observed.length ? 'FLAGGED · ' + d.status.replace('_', ' ') : 'CLEAR · control behaved as expected')
+      : 'Replaying ' + shown + '/' + roleOrder.length + ' identities…';
+    findingEl.className = 'demo-finding ' + (d.observed.length ? 'flagged' : 'clear');
+  }
+
+  sel.addEventListener('change', function () { render(sel.value); });
+  if (replayBtn) replayBtn.addEventListener('click', function () {
+    roleOrder.forEach(function (_, i) {
+      timers.push(setTimeout(function () { render(sel.value, i); }, i * 260));
+    });
+    timers.push(setTimeout(function () { render(sel.value); }, roleOrder.length * 260));
+  });
+  render(sel.value);
 })();

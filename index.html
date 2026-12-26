@@ -33,7 +33,9 @@
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="nav-links">
+      <a href="#featured">Featured</a>
       <a href="#projects">Projects</a>
+      <a href="#engineering-evidence">Evidence</a>
       <a href="#research">Research</a>
       <a href="#labs">Lab Writeups</a>
       <a href="#techniques">Technique Bank</a>
@@ -64,10 +66,10 @@
           <span class="pill">Authorization Testing</span>
           <span class="pill">Security Automation</span>
         </div>
-        <div class="cta-row">
-          <a class="btn primary" href="#projects">View projects</a>
-          <a class="btn" href="#research">Technical case studies</a>
-          <a class="btn" href="https://github.com/astrakp" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="cta-row" aria-label="Primary actions">
+          <a class="btn primary" href="#featured">See featured project</a>
+          <a class="btn" href="#engineering-evidence">Engineering evidence</a>
+          <a class="btn" href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">authz-diff on GitHub ↗</a>
         </div>
       </div>
       <div class="terminal" aria-hidden="true">
@@ -85,7 +87,7 @@ Authorization boundaries · security automation</span>
 <span class="k">16</span> planned requests · <span class="k">0</span> sent <span class="c">(safe by default)</span>
 
 <span class="p">$</span> pytest -q
-<span class="k">18 passed</span> · <span class="k">benchmark 3/3, 0 FP</span><span class="cursor"></span>
+<span class="k">19 passed</span> · <span class="k">3/3 TP, 0 FP</span><span class="cursor"></span>
         </pre>
       </div>
     </div>
@@ -93,6 +95,59 @@ Authorization boundaries · security automation</span>
 </header>
 
 <main>
+
+<section class="section featured" id="featured">
+  <div class="wrap">
+    <div class="featured-head reveal">
+      <div>
+        <span class="badge web">Featured project</span>
+        <h2><a href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">authz-diff</a></h2>
+        <p class="featured-lead">Automated API authorization testing: replay endpoints across identities, resolve object IDs per role, and surface BOLA/IDOR and missing-auth candidates with evidence.</p>
+        <div class="tag-row">
+          <span class="pill">Open source</span><span class="pill">Python</span><span class="pill">API Security</span><span class="pill">Zero dependencies</span>
+        </div>
+        <div class="cta-row" style="margin-top:18px">
+          <a class="btn primary" href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">GitHub repository ↗</a>
+          <a class="btn" href="https://github.com/astrakp/authz-diff/blob/main/docs/research/multi-tenant-authorization.md" target="_blank" rel="noopener">Case study ↗</a>
+          <a class="btn" href="#engineering-evidence">Benchmark results</a>
+        </div>
+      </div>
+      <div class="featured-metrics">
+        <div><b>19</b><span>tests passing</span></div>
+        <div><b>4</b><span>CI Python versions</span></div>
+        <div><b>3/3</b><span>flaws detected</span></div>
+        <div><b>0%</b><span>false positives</span></div>
+      </div>
+    </div>
+
+    <div class="demo reveal" aria-label="Interactive authz-diff demonstration using real benchmark data">
+      <div class="demo-head">
+        <div><span class="demo-title">Live demonstration</span><span class="demo-sub">authz-diff vs. the multi-tenant fixture (real measured output)</span></div>
+        <div class="demo-controls">
+          <label for="demo-endpoint">Endpoint</label>
+          <select id="demo-endpoint" aria-label="Select fixture endpoint">
+            <option value="V1_cross_tenant_invoice_read">V1 · Cross-tenant invoice read (BOLA)</option>
+            <option value="V2_missing_auth_tenant_members">V2 · Tenant members (missing auth)</option>
+            <option value="V3_cross_tenant_status_change">V3 · Invoice status change (IDOR)</option>
+            <option value="S1_tenant_and_owner_enforced">S1 · Secure invoice read</option>
+            <option value="S2_identity_scoped">S2 · Secure /api/me</option>
+            <option value="S3_explicit_public">S3 · Public /api/health</option>
+          </select>
+          <button class="btn small" type="button" id="demo-replay" aria-label="Replay request for each role">▶ Replay</button>
+        </div>
+      </div>
+      <div class="demo-body">
+        <pre class="demo-console" id="demo-console" aria-live="polite"></pre>
+        <div class="demo-matrix">
+          <div class="demo-matrix-title">Response matrix</div>
+          <div class="demo-roles" id="demo-roles"></div>
+          <div class="demo-finding" id="demo-finding"></div>
+        </div>
+      </div>
+      <p class="small-note" style="margin:0 16px 14px">Reproduce locally: <code>python examples/multitenant_api.py</code> then <code>authz-diff --spec examples/multitenant_spec.json --roles examples/multitenant_roles.json</code>. Data below is from <a href="https://github.com/astrakp/authz-diff/blob/main/docs/research/benchmark-results.json" target="_blank" rel="noopener">benchmark-results.json</a>.</p>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="proof">
   <div class="wrap">
@@ -103,19 +158,19 @@ Authorization boundaries · security automation</span>
     <div class="stats reveal">
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="M8 6 2 12l6 6"/><path d="m13 4-2 16"/></svg></div>
-        <div class="n" data-target="3">0</div><div class="l">Technical case studies</div>
+        <div class="n" data-target="3">3</div><div class="l">Technical case studies</div>
       </div>
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div class="n" data-target="18">0</div><div class="l">Automated tests (authz-diff)</div>
+        <div class="n" data-target="18">18</div><div class="l">Automated tests (authz-diff)</div>
       </div>
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.3 6.3 2.8 2.8"/><path d="M2 12h4"/><path d="m6.3 17.7 2.8-2.8"/><path d="M12 22v-4"/><path d="m17.7 17.7-2.8-2.8"/><path d="M22 12h-4"/><path d="m17.7 6.3-2.8 2.8"/></svg></div>
-        <div class="n" data-target="4">0</div><div class="l">Python versions in CI</div>
+        <div class="n" data-target="4">4</div><div class="l">Python versions in CI</div>
       </div>
       <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></div>
-        <div class="n" data-target="201">0</div><div class="l">Documented lab debriefs</div>
+        <div class="n" data-target="201">201</div><div class="l">Documented lab debriefs</div>
       </div>
     </div>
     <p class="evidence-note reveal">Numbers above are verifiable in the linked repositories and this site’s documented lab index.</p>
@@ -216,6 +271,63 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
         </div>
       </div>
     </article>
+  </div>
+</section>
+
+
+<section class="section" id="engineering-evidence">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">02.1</span>Engineering Evidence</h2>
+      <p>Independently reproducible measurements for <code>authz-diff</code>. No unverified performance claims — every value comes from the CI-enforced benchmark or the test suite.</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="ico">✓</div><div class="n">19</div><div class="l">Automated tests</div></div>
+      <div class="stat"><div class="ico">CI</div><div class="n">4</div><div class="l">Python versions in CI</div></div>
+      <div class="stat"><div class="ico">30</div><div class="n">30</div><div class="l">Benchmark requests</div></div>
+      <div class="stat"><div class="ico">~2ms</div><div class="n">~2ms</div><div class="l">In-process execution</div></div>
+      <div class="stat"><div class="ico">TP</div><div class="n">3/3</div><div class="l">Known flaws detected</div></div>
+      <div class="stat"><div class="ico">FP</div><div class="n">0/3</div><div class="l">False positives on controls</div></div>
+      <div class="stat"><div class="ico">FN</div><div class="n">0</div><div class="l">False negatives</div></div>
+      <div class="stat"><div class="ico">TN</div><div class="n">3/3</div><div class="l">Controls correctly clear</div></div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="data-table">
+        <caption>authz-diff benchmark — two-tenant fixture, 5 roles, 6 endpoints (3 flaws / 3 controls)</caption>
+        <thead>
+          <tr><th>Case</th><th>Endpoint</th><th>Expected</th><th>Observed kinds</th><th>Evidence class</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>V1</td><td><code>GET /api/tenants/{tenant_id}/invoices/{invoice_id}</code></td><td>Flaw</td><td>missing_auth, potential_bola</td><td>unauthenticated_success, fingerprint_match</td><td><span class="res ok">True positive</span></td></tr>
+          <tr><td>V2</td><td><code>GET /api/tenants/{tenant_id}/members</code></td><td>Flaw</td><td>missing_auth, potential_bola</td><td>unauthenticated_success, fingerprint_match</td><td><span class="res ok">True positive</span></td></tr>
+          <tr><td>V3</td><td><code>PATCH /api/invoices/{id}/status</code></td><td>Flaw</td><td>potential_bola</td><td>fingerprint_match</td><td><span class="res ok">True positive</span></td></tr>
+          <tr><td>S1</td><td><code>GET /api/invoices/{id}</code></td><td>Control</td><td>—</td><td>—</td><td><span class="res ok">True negative</span></td></tr>
+          <tr><td>S2</td><td><code>GET /api/me</code></td><td>Control</td><td>—</td><td>—</td><td><span class="res ok">True negative</span></td></tr>
+          <tr><td>S3</td><td><code>GET /api/health</code> (public)</td><td>Control</td><td>—</td><td>—</td><td><span class="res ok">True negative</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="evidence-box reveal">
+      <h4>Reproduce it</h4>
+      <pre><code>cd authz-diff
+PYTHONPATH=. pytest -q                  # 19 passed
+PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></pre>
+      <h4>Known limitations</h4>
+      <ul class="checklist muted">
+        <li>Controlled fixture only (6 endpoints, 5 roles) — not a general detection-rate claim for arbitrary APIs.</li>
+        <li>Heuristic triage; findings require manual confirmation of exploitability.</li>
+        <li>No multi-step auth, CSRF, or session refresh; supply working tokens.</li>
+        <li>Fingerprint-based body comparison; no field-level semantic diff yet.</li>
+      </ul>
+      <div class="card-links">
+        <a class="text-link" href="https://github.com/astrakp/authz-diff/blob/main/tools/benchmark.py" target="_blank" rel="noopener">benchmark.py ↗</a>
+        <a class="text-link" href="https://github.com/astrakp/authz-diff/blob/main/docs/research/benchmark-results.json" target="_blank" rel="noopener">benchmark-results.json ↗</a>
+        <a class="text-link" href="https://github.com/astrakp/authz-diff/actions/workflows/ci.yml" target="_blank" rel="noopener">CI workflow ↗</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -342,6 +454,14 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
       <button class="chip" data-filter="quantum">Quantum</button>
     </div>
 
+    <div class="filter-selects reveal" aria-label="Technique filters">
+      <label>Vulnerability class <select id="f-vuln"><option value="all">All</option><option value="authorization">Authorization</option><option value="ssrf">SSRF</option><option value="parsing">Parsing / Type confusion</option><option value="auth">Authentication</option><option value="injection">Injection</option></select></label>
+      <label>Technology <select id="f-tech"><option value="all">All</option><option value="http">HTTP</option><option value="node">Node / Next.js</option><option value="python">Python / Flask</option><option value="jwt">JWT</option><option value="aws">AWS / Cloud</option></select></label>
+      <label>Difficulty <select id="f-diff"><option value="all">All</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="insane">Insane</option></select></label>
+      <label>Domain <select id="f-domain"><option value="all">All</option><option value="web">Web / API</option><option value="cloud">Cloud / IAM</option><option value="ad">Active Directory</option><option value="blockchain">Blockchain</option><option value="crypto">Crypto</option><option value="hardware">Hardware / ICS</option><option value="forensics">Forensics</option><option value="rev">Reversing / Pwn</option><option value="osint">OSINT / Mobile</option><option value="quantum">Quantum</option></select></label>
+      <label>Reference source <select id="f-source"><option value="all">All</option><option value="standards">Standards / RFCs</option><option value="cve">CVE / Vendor advisory</option><option value="research">Published research</option><option value="lab">Lab debrief</option></select></label>
+    </div>
+
     <div class="search-row reveal">
       <input class="search" id="tech-search" type="search" placeholder="Search techniques, bug classes, labs…" autocomplete="off">
       <span class="tech-count" id="tech-count"></span>
@@ -350,6 +470,19 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
     <div class="grid" id="tech-grid">
 
       <!-- WEB -->
+      <article class="tech structured" data-domain="web" data-vuln="authorization" data-technology="http" data-difficulty="medium" data-source="research">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span><span class="ref-tag">authorization · HTTP</span></div>
+        <h3>Cross-role object access (BOLA / IDOR)</h3>
+        <dl class="tech-fields">
+          <dt>Description</dt><dd>Authorized users can read or mutate an object owned by another tenant or principal because the server checks authentication but not object ownership.</dd>
+          <dt>Preconditions</dt><dd>Multiple identities; predictable or discoverable object identifiers; object-scoped endpoint.</dd>
+          <dt>Security impact</dt><dd>Cross-tenant data disclosure and unauthorized state change.</dd>
+          <dt>Remediation</dt><dd>Enforce tenant + owner authorization on every object lookup; compare normalized responses across roles in regression tests.</dd>
+          <dt>References</dt><dd><a href="https://github.com/OWASP/API-Security/blob/master/2023/en/src/0xa1-broken-object-level-authorization.md" target="_blank" rel="noopener">OWASP API Security Top 10 · API1:2023 ↗</a> · <a href="https://github.com/astrakp/authz-diff/blob/main/docs/research/multi-tenant-authorization.md" target="_blank" rel="noopener">authz-diff case study ↗</a></dd>
+        </dl>
+        <div class="lab"><code>authz-diff</code> <code>multi-tenant-authorization</code></div>
+      </article>
+
       <article class="tech" data-domain="web">
         <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
         <h3>Next.js Server Actions → SSRF</h3>
@@ -357,11 +490,17 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
         <div class="lab"><code>doxpit</code></div>
       </article>
 
-      <article class="tech" data-domain="web">
-        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span></div>
-        <h3>Duplicate query params = type confusion</h3>
-        <p><code>?id=1&amp;id=2</code> becomes an array in Node/Express, flipping <code>.includes()</code>, regex <code>.test()</code>, and string concatenation. Validate types, not just values.</p>
-        <div class="lab"><code>nextpath</code></div>
+      <article class="tech structured" data-domain="web" data-vuln="parsing" data-technology="http" data-difficulty="medium" data-source="standards">
+        <div class="tech-top"><span class="badge web">Web / API</span><span class="diff medium">Medium</span><span class="ref-tag">parsing · HTTP</span></div>
+        <h3>Duplicate Parameter Handling</h3>
+        <dl class="tech-fields">
+          <dt>Description</dt><dd>Different components may interpret duplicate parameters differently (<code>?id=1&amp;id=2</code> becomes an array in Node/Express, flipping <code>.includes()</code>, regex <code>.test()</code>, and string concatenation).</dd>
+          <dt>Preconditions</dt><dd>Multiple parsing layers; inconsistent parameter selection (first-wins vs last-wins); security-sensitive downstream logic.</dd>
+          <dt>Security impact</dt><dd>Potential authorization or validation inconsistencies.</dd>
+          <dt>Remediation</dt><dd>Enforce consistent parameter parsing at the edge and reject ambiguous input; validate types, not just values.</dd>
+          <dt>References</dt><dd><a href="https://www.rfc-editor.org/rfc/rfc3986" target="_blank" rel="noopener">RFC 3986 ↗</a> · <a href="https://portswigger.net/web-security/request-smuggling" target="_blank" rel="noopener">PortSwigger · parser differentials ↗</a></dd>
+        </dl>
+        <div class="lab"><code>nextpath</code> <code>msfroggenerator2</code></div>
       </article>
 
       <article class="tech" data-domain="web">
@@ -732,5 +871,6 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
 </footer>
 
 <script src="assets/app.js"></script>
+<script id="demo-data" type="application/json">{"V1_cross_tenant_invoice_read":{"method":"GET","path":"/api/tenants/{tenant_id}/invoices/{invoice_id}","responses":{"anon":200,"alice":200,"bob":200,"carol":200,"dave":200},"observed":["missing_auth","potential_bola"],"evidence":["fingerprint_match","unauthenticated_success"],"status":"true_positive"},"V2_missing_auth_tenant_members":{"method":"GET","path":"/api/tenants/{tenant_id}/members","responses":{"anon":200,"alice":200,"bob":200,"carol":200,"dave":200},"observed":["missing_auth","potential_bola"],"evidence":["fingerprint_match","unauthenticated_success"],"status":"true_positive"},"V3_cross_tenant_status_change":{"method":"PATCH","path":"/api/invoices/{id}/status","responses":{"anon":401,"alice":200,"bob":200,"carol":200,"dave":200},"observed":["potential_bola"],"evidence":["fingerprint_match"],"status":"true_positive"},"S1_tenant_and_owner_enforced":{"method":"GET","path":"/api/invoices/{id}","responses":{"anon":401,"alice":200,"bob":200,"carol":200,"dave":200},"observed":[],"evidence":[],"status":"true_negative"},"S2_identity_scoped":{"method":"GET","path":"/api/me","responses":{"anon":401,"alice":200,"bob":200,"carol":200,"dave":200},"observed":[],"evidence":[],"status":"true_negative"},"S3_explicit_public":{"method":"GET","path":"/api/health","responses":{"anon":200,"alice":200,"bob":200,"carol":200,"dave":200},"observed":[],"evidence":[],"status":"true_negative"}}</script>
 </body>
 </html>
