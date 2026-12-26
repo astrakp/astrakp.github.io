@@ -23,11 +23,11 @@
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="index.html#overview">Overview</a>
-      <a href="index.html#domains">Domains</a>
-      <a href="index.html#techniques">Techniques</a>
       <a href="index.html#projects">Projects</a>
-      <a href="index.html#method">Method</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#labs">Lab Writeups</a>
+      <a href="index.html#techniques">Technique Bank</a>
+      <a href="index.html#about">About</a>
       <a href="resume.html" class="active">Résumé</a>
       <a href="index.html#contact">Contact</a>
     </div>
@@ -40,7 +40,7 @@
     <div class="resume-head reveal">
       <div class="resume-ident">
         <h1>Kapil Dabhade</h1>
-        <div class="role">Offensive Security Researcher · Web, API &amp; Cloud Application Security</div>
+        <div class="role">Application Security Engineer &amp; Security Researcher · Web, API &amp; Authorization Testing</div>
         <div class="resume-contact">
           <a href="mailto:astrakp361@gmail.com">astrakp361@gmail.com</a>
           <span class="sep">·</span>
@@ -62,7 +62,34 @@
 
     <section class="rsection reveal">
       <h2>Summary</h2>
-      <p>Offensive security researcher building depth through a self-directed program of 200+ documented, reproducible labs across 14 domains. Every solved challenge is written up as a debrief covering root cause, exploit path, and the real-world bug class the primitive transfers to. Focus areas include web/API, cloud/IAM, Active Directory, blockchain, crypto, hardware/ICS, and reversing — each backed by working proofs and reproducible notes.</p>
+      <p>Application security engineer and security researcher focused on web and API vulnerabilities, authorization testing, and security automation. I build open-source security tooling and produce reproducible investigations. Shipped projects include <code>authz-diff</code> (API authorization testing, tested in CI) and <code>vuln-aws-lab</code> (reproducible cloud attack-path and detection lab). Backed by 201 documented lab debriefs mapping exploit primitives to real-world bug classes.</p>
+    </section>
+
+    <section class="rsection reveal">
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <h3><a href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">authz-diff</a> — API authorization testing framework</h3>
+          <span class="when">Python · Open source</span>
+        </div>
+        <div class="where">Flagship · Web / API Security</div>
+        <ul>
+          <li>Replays endpoints across multiple identities, resolving object IDs per role to test cross-principal (BOLA/IDOR) access.</li>
+          <li>Evidence-backed findings: response fingerprints, resolved URLs, redacted <code>curl</code> repros, JSON/Markdown/HTML reports.</li>
+          <li>Safe-by-default (<code>--dry-run</code>, request caps), 15 automated tests, GitHub Actions CI (Python 3.10–3.13), zero runtime deps.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <h3><a href="https://github.com/astrakp/vuln-aws-lab" target="_blank" rel="noopener">vuln-aws-lab</a> — Cloud security research environment</h3>
+          <span class="when">Terraform · LocalStack</span>
+        </div>
+        <div class="where">Cloud / IAM Security</div>
+        <ul>
+          <li>Reproducible SSRF → IMDS credential theft, over-permissive IAM, and public S3 scenarios.</li>
+          <li>Exploit walkthrough paired with Sigma / CloudTrail detections and remediation notes.</li>
+        </ul>
+      </div>
     </section>
 
     <section class="rsection reveal">

@@ -3,19 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kapil Dabhade (@astrakp) — Security Research Portfolio</title>
-<meta name="description" content="Offensive security research portfolio by Kapil Dabhade (astrakp), backed by 200+ documented hands-on labs across web, cloud, Active Directory, blockchain, crypto, hardware/ICS, forensics, and reversing. Each lab maps an exploit primitive to the real-world bug class it transfers to.">
+<title>Kapil Dabhade — Application Security Engineer & Security Researcher</title>
+<meta name="description" content="Application security engineer focused on web/API security, authorization testing, and security automation. Builder of authz-diff and vuln-aws-lab. 201 documented lab debriefs mapped to real-world vulnerability classes.">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kapil Dabhade (@astrakp) — Security Research Portfolio">
-<meta property="og:description" content="200+ documented hands-on labs across web, cloud, AD, blockchain, crypto, hardware/ICS, forensics, and reversing — each mapped to a real-world bug class.">
+<meta property="og:title" content="Kapil Dabhade — Application Security Engineer & Security Researcher">
+<meta property="og:description" content="Web/API security, authorization testing, and security automation. Projects, technical case studies, and reproducible security investigations.">
 <meta property="og:url" content="https://astrakp.github.io">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kapil Dabhade (@astrakp) — Security Research Portfolio">
-<meta name="twitter:description" content="200+ documented hands-on labs mapped to real-world bug classes.">
+<meta name="twitter:title" content="Kapil Dabhade — Application Security Engineer & Security Researcher">
+<meta name="twitter:description" content="Web/API security, authorization testing, and security automation.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='18' fill='%23ffb627'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,13 +33,13 @@
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="#overview">Overview</a>
-      <a href="#domains">Domains</a>
-      <a href="#techniques">Techniques</a>
-      <a href="#method">Method</a>
       <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#labs">Lab Writeups</a>
+      <a href="#techniques">Technique Bank</a>
+      <a href="#about">About</a>
       <a href="resume.html">Résumé</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Contact</a>
     </div>
   </div>
 </nav>
@@ -53,39 +50,42 @@
       <div>
         <img class="avatar" src="https://avatars.githubusercontent.com/u/247564641?v=4" alt="Kapil Dabhade" width="68" height="68" loading="lazy">
         <div class="hero-top">
-          <span class="eyebrow">Offensive Security · Training Bank</span>
-          <span class="status"><i class="live"></i> 200+ labs indexed</span>
+          <span class="eyebrow">Application Security · Web &amp; API</span>
+          <span class="status"><i class="live"></i> Open to AppSec / API security roles</span>
         </div>
-        <h1>200+ hands-on labs.<br>One transferable <span class="accent">mindset.</span></h1>
+        <h1>Application Security Engineer<br>&amp; <span class="accent">Security Researcher.</span></h1>
         <p class="lead">
-          Every solved lab is written up as a debrief: root cause, exploit path, and the
-          real-world bug class the primitive transfers to. The result is a technique bank
-          that spans web and API, cloud/IAM, Active Directory, blockchain, crypto,
-          hardware/ICS, forensics, reversing, and more.
+          I investigate web application and API vulnerabilities, build security testing tools,
+          and turn research into reproducible, defensible findings.
         </p>
+        <div class="pill-row" aria-label="Focus areas">
+          <span class="pill">Web Security</span>
+          <span class="pill">API Security</span>
+          <span class="pill">Authorization Testing</span>
+          <span class="pill">Security Automation</span>
+        </div>
         <div class="cta-row">
-          <a class="btn primary" href="#techniques">Explore the technique bank</a>
-          <a class="btn" href="#domains">Browse domains</a>
-          <a class="btn" href="resume.html">Résumé →</a>
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="#research">Technical case studies</a>
+          <a class="btn" href="https://github.com/astrakp" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
       <div class="terminal" aria-hidden="true">
-        <div class="bar-top"><i></i><i></i><i></i><span>~/portfolio</span></div>
+        <div class="bar-top"><i></i><i></i><i></i><span>~/evidence</span></div>
         <pre>
-<span class="p">$</span> whoami
-astrakp
+<span class="p">$</span> cat focus.txt
+<span class="c">Web/API security · BOLA/IDOR testing
+Authorization boundaries · security automation</span>
 
-<span class="p">$</span> ls memory/labs/*.md | wc -l
-<span class="k">201</span>
+<span class="p">$</span> ls projects/
+<span class="k">authz-diff</span>     <span class="c"># API authz testing (flagship)</span>
+<span class="k">vuln-aws-lab</span>   <span class="c"># cloud security lab</span>
 
-<span class="p">$</span> jq '.domains' bank.json
-web <span class="k">109</span> · hardware <span class="k">28</span>
-pwn <span class="k">11</span> · reversing <span class="k">11</span>
-crypto <span class="k">8</span> · blockchain <span class="k">8</span>
-ad <span class="k">6</span> · cloud <span class="k">3</span> …
+<span class="p">$</span> authz-diff --spec api.json --roles roles.json --dry-run
+<span class="k">16</span> planned requests · <span class="k">0</span> sent <span class="c">(safe by default)</span>
 
-<span class="p">$</span> cat mindset.txt
-<span class="c">Map the primitive, then ship the debrief.</span><span class="cursor"></span>
+<span class="p">$</span> pytest -q
+<span class="k">15 passed</span> <span class="c">(CI: py3.10-3.13)</span><span class="cursor"></span>
         </pre>
       </div>
     </div>
@@ -94,97 +94,237 @@ ad <span class="k">6</span> · cloud <span class="k">3</span> …
 
 <main>
 
-<section class="section" id="overview">
+<section class="section" id="proof">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">01</span>Overview</h2>
-      <p>A self-directed offensive security program documented as reusable experience, not just solved flags.</p>
+      <h2><span class="num">01</span>Evidence</h2>
+      <p>Concrete outputs over claims: shipped tools, tested code, and documented investigations.</p>
     </div>
     <div class="stats reveal">
       <div class="stat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="M8 6 2 12l6 6"/><path d="m13 4-2 16"/></svg></div>
+        <div class="n" data-target="2">0</div><div class="l">Public security projects</div>
+      </div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="n" data-target="15">0</div><div class="l">Automated tests (authz-diff)</div>
+      </div>
+      <div class="stat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m6.3 6.3 2.8 2.8"/><path d="M2 12h4"/><path d="m6.3 17.7 2.8-2.8"/><path d="M12 22v-4"/><path d="m17.7 17.7-2.8-2.8"/><path d="M22 12h-4"/><path d="m17.7 6.3-2.8 2.8"/></svg></div>
+        <div class="n" data-target="4">0</div><div class="l">Python versions in CI</div>
+      </div>
+      <div class="stat">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></div>
-        <div class="n" data-target="201">0</div><div class="l">Documented debriefs</div>
-      </div>
-      <div class="stat">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
-        <div class="n" data-target="200" data-suffix="+">0</div><div class="l">Unique challenges</div>
-      </div>
-      <div class="stat">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></div>
-        <div class="n" data-target="14">0</div><div class="l">Domains covered</div>
-      </div>
-      <div class="stat">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-13h-7z"/></svg></div>
-        <div class="n" data-target="25">0</div><div class="l">Hard + insane labs</div>
+        <div class="n" data-target="201">0</div><div class="l">Documented lab debriefs</div>
       </div>
     </div>
+    <p class="evidence-note reveal">Numbers above are verifiable in the linked repositories and this site’s documented lab index.</p>
   </div>
 </section>
 
-<section class="section" id="domains">
+<section class="section" id="projects">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">02</span>Domains</h2>
-      <p>Distribution of documented labs across the offensive security surface.</p>
-    </div>
-    <div class="domains reveal">
-      <div class="domain"><span class="name">Web / API</span><span class="track"><span class="bar" data-width="100"></span></span><span class="count">109</span></div>
-      <div class="domain"><span class="name">Hardware / ICS</span><span class="track"><span class="bar" data-width="26"></span></span><span class="count">28</span></div>
-      <div class="domain"><span class="name">Pwn</span><span class="track"><span class="bar" data-width="10"></span></span><span class="count">11</span></div>
-      <div class="domain"><span class="name">Reversing / GamePwn</span><span class="track"><span class="bar" data-width="10"></span></span><span class="count">11</span></div>
-      <div class="domain"><span class="name">Crypto</span><span class="track"><span class="bar" data-width="7"></span></span><span class="count">8</span></div>
-      <div class="domain"><span class="name">Blockchain</span><span class="track"><span class="bar" data-width="7"></span></span><span class="count">8</span></div>
-      <div class="domain"><span class="name">Active Directory</span><span class="track"><span class="bar" data-width="6"></span></span><span class="count">6</span></div>
-      <div class="domain"><span class="name">Misc</span><span class="track"><span class="bar" data-width="5"></span></span><span class="count">5</span></div>
-      <div class="domain"><span class="name">Coding</span><span class="track"><span class="bar" data-width="4"></span></span><span class="count">4</span></div>
-      <div class="domain"><span class="name">Cloud / IAM</span><span class="track"><span class="bar" data-width="3"></span></span><span class="count">3</span></div>
-      <div class="domain"><span class="name">Host / PrivEsc</span><span class="track"><span class="bar" data-width="3"></span></span><span class="count">3</span></div>
-      <div class="domain"><span class="name">OSINT</span><span class="track"><span class="bar" data-width="2"></span></span><span class="count">2</span></div>
-      <div class="domain"><span class="name">Quantum</span><span class="track"><span class="bar" data-width="2"></span></span><span class="count">2</span></div>
-      <div class="domain"><span class="name">Mobile</span><span class="track"><span class="bar" data-width="1"></span></span><span class="count">1</span></div>
+      <h2><span class="num">02</span>Projects</h2>
+      <p>Engineering work focused on real AppSec problems: authorization testing and cloud security failure modes.</p>
     </div>
 
-    <div class="section-head reveal" style="margin-top:48px">
-      <h2 style="font-size:18px"><span class="num">02.1</span>Difficulty mix</h2>
-      <p>201 documented entries: 98 Easy · 63 Medium · 19 Hard · 6 Insane · 15 entry-tier.</p>
-    </div>
-    <div class="diff-wrap reveal">
-      <div class="diff-stack" aria-hidden="true">
-        <span class="seg easy" style="flex:98"></span>
-        <span class="seg medium" style="flex:63"></span>
-        <span class="seg hard" style="flex:19"></span>
-        <span class="seg insane" style="flex:6"></span>
-        <span class="seg entry" style="flex:15"></span>
-      </div>
-      <div class="diff-grid">
-        <div class="diff-card" style="--c: var(--easy)"><div class="k">98</div><div class="d">Easy</div></div>
-        <div class="diff-card" style="--c: var(--medium)"><div class="k">63</div><div class="d">Medium</div></div>
-        <div class="diff-card" style="--c: var(--hard)"><div class="k">19</div><div class="d">Hard</div></div>
-        <div class="diff-card" style="--c: var(--insane)"><div class="k">6</div><div class="d">Insane</div></div>
-        <div class="diff-card" style="--c: var(--amber)"><div class="k">15</div><div class="d">Entry-tier</div></div>
-      </div>
-    </div>
-
-    <div class="section-head reveal" style="margin-top:48px">
-      <h2 style="font-size:18px"><span class="num">02.2</span>Tooling</h2>
-      <p>The toolkit behind the debriefs — recon, exploitation, reversing, and reporting.</p>
-    </div>
-    <div class="tools reveal">
-      <div class="marquee">
-        <div class="marquee-track">
-          <span class="tool">Burp Suite</span><span class="tool">nuclei</span><span class="tool">ffuf</span><span class="tool">nmap</span><span class="tool">sqlmap</span><span class="tool">Wireshark</span><span class="tool">Ghidra</span><span class="tool">pwntools</span><span class="tool">Foundry</span><span class="tool">BloodHound</span><span class="tool">Certipy</span><span class="tool">Impacket</span><span class="tool">Semgrep</span><span class="tool">UnityPy</span><span class="tool">binwalk</span><span class="tool">Frida</span>
-          <span class="tool">Burp Suite</span><span class="tool">nuclei</span><span class="tool">ffuf</span><span class="tool">nmap</span><span class="tool">sqlmap</span><span class="tool">Wireshark</span><span class="tool">Ghidra</span><span class="tool">pwntools</span><span class="tool">Foundry</span><span class="tool">BloodHound</span><span class="tool">Certipy</span><span class="tool">Impacket</span><span class="tool">Semgrep</span><span class="tool">UnityPy</span><span class="tool">binwalk</span><span class="tool">Frida</span>
+    <article class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-label"><span class="badge web">Flagship</span><span class="case-meta">Python · API Security · CLI</span></div>
+          <h3><a href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">authz-diff</a></h3>
+          <p class="case-lead">Role-based API authorization testing tool that replays endpoints across identities and flags BOLA/IDOR and missing-authorization candidates with evidence.</p>
         </div>
+        <div class="case-links">
+          <a class="btn small" href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">Source ↗</a>
+          <a class="btn small" href="https://github.com/astrakp/authz-diff#demo-local" target="_blank" rel="noopener">Demo</a>
+        </div>
+      </div>
+      <div class="case-grid">
+        <div class="case-block">
+          <h4>What it does</h4>
+          <ul class="checklist">
+            <li>Replays OpenAPI/endpoints as multiple roles (anon/user/admin or custom identities).</li>
+            <li>Resolves object IDs per role (<code>owner_role</code> / <code>path_params_by_role</code>) to test cross-principal access.</li>
+            <li>Flags missing auth, potential BOLA/IDOR, cross-role object access, and state-change auth gaps.</li>
+            <li>Emits evidence: status, length, body fingerprint, resolved URL, and redacted <code>curl</code> repro.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4>Engineering quality</h4>
+          <ul class="checklist">
+            <li>Safe-by-default: <code>--dry-run</code>, <code>--max-requests</code>, <code>--only-methods</code>, TLS verification on.</li>
+            <li>Machine + human output: JSON, Markdown, HTML; <code>--fail-on</code> for CI gating.</li>
+            <li>Automated tests (15) and GitHub Actions CI across Python 3.10–3.13.</li>
+            <li>Zero runtime dependencies (stdlib) for easy, auditable use.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4>Limitations (honest)</h4>
+          <ul class="checklist muted">
+            <li>Heuristic triage, not proof — findings require manual exploitability confirmation.</li>
+            <li>No crawler/Har import yet; you supply spec or endpoint list.</li>
+            <li>No multi-step auth/CSRF/session refresh handling (bring working tokens).</li>
+            <li>Body comparison is fingerprint-based; field-level semantic diff is roadmap.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-snippet">
+        <div class="bar-top"><i></i><i></i><i></i><span>sample finding (redacted)</span></div>
+        <pre><span class="k">[HIGH]</span> potential_bola — <span class="c">GET /api/v1/users/{id}</span>
+confidence: high (same response fingerprint)
+owner_role=userB, accessed by=userA  status=200  fp=ffbd5d8c8e94e536
+repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</pre>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-label"><span class="badge cloud">Cloud Security</span><span class="case-meta">Terraform · AWS/LocalStack · Detection</span></div>
+          <h3><a href="https://github.com/astrakp/vuln-aws-lab" target="_blank" rel="noopener">vuln-aws-lab</a></h3>
+          <p class="case-lead">Intentionally vulnerable AWS lab for practicing cloud attack paths and detections: SSRF → IMDS credential theft, over-permissive IAM, and public S3 exposure.</p>
+        </div>
+        <div class="case-links">
+          <a class="btn small" href="https://github.com/astrakp/vuln-aws-lab" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </div>
+      <div class="case-grid">
+        <div class="case-block">
+          <h4>What it demonstrates</h4>
+          <ul class="checklist">
+            <li>SSRF reaching instance metadata to obtain credentials (attack-path reproduction).</li>
+            <li>Over-permissive IAM and public S3 misconfiguration scenarios.</li>
+            <li>Exploit walkthrough paired with Sigma/CloudTrail detection artifacts.</li>
+            <li>Infrastructure-as-code lab (Terraform + LocalStack) for repeatable practice.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4>Why it matters</h4>
+          <ul class="checklist">
+            <li>Connects offensive steps to defensive evidence (logs/detections), not just exploitation.</li>
+            <li>Reproducible environment — the claim can be rerun, not just read.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h4>Scope</h4>
+          <ul class="checklist muted">
+            <li>Controlled lab environment; no production systems.</li>
+            <li>Focused on common cloud misconfiguration classes, not exhaustive AWS coverage.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">03</span>Research &amp; Technical Case Studies</h2>
+      <p>In-depth investigations with threat model, root cause, reproduction, evidence, impact, and remediation. No manufactured findings.</p>
+    </div>
+
+    <div class="research-grid reveal">
+      <article class="research-card">
+        <div class="card-top">
+          <span class="badge web">Case Study</span>
+          <span class="status-pill done">Published (repo)</span>
+        </div>
+        <h3>Detecting BOLA/IDOR by cross-role response diffing</h3>
+        <p>How authz-diff models identities, resolves per-role object IDs, and uses response fingerprints to surface cross-principal object access — with a deliberately vulnerable demo API and reproducible evidence.</p>
+        <ul class="mini">
+          <li><strong>Covers:</strong> threat model, BOLA test design, evidence model, false-positive controls, limitations.</li>
+          <li><strong>Artifact:</strong> runnable demo + tests + report output.</li>
+        </ul>
+        <div class="card-links">
+          <a class="text-link" href="https://github.com/astrakp/authz-diff#readme" target="_blank" rel="noopener">Read in README ↗</a>
+          <a class="text-link" href="https://github.com/astrakp/authz-diff/blob/main/docs/sample-report.md" target="_blank" rel="noopener">Sample report ↗</a>
+        </div>
+      </article>
+
+      <article class="research-card">
+        <div class="card-top">
+          <span class="badge cloud">Case Study</span>
+          <span class="status-pill done">Published (repo)</span>
+        </div>
+        <h3>SSRF to cloud credential exposure: attack path &amp; detection</h3>
+        <p>A controlled AWS/LocalStack lab reproducing SSRF → IMDS credential theft and over-permissive IAM, paired with CloudTrail/Sigma detection notes.</p>
+        <ul class="mini">
+          <li><strong>Covers:</strong> attack path, misconfiguration root cause, blast radius, detection &amp; remediation.</li>
+          <li><strong>Artifact:</strong> Terraform lab + exploit walkthrough + detections.</li>
+        </ul>
+        <div class="card-links">
+          <a class="text-link" href="https://github.com/astrakp/vuln-aws-lab#readme" target="_blank" rel="noopener">Read in README ↗</a>
+        </div>
+      </article>
+
+      <article class="research-card">
+        <div class="card-top">
+          <span class="badge ad">Research Note</span>
+          <span class="status-pill wip">In progress</span>
+        </div>
+        <h3>Multi-tenant authorization failure patterns (API)</h3>
+        <p>A structured write-up of object/tenant boundary failures: IDOR/BOLA, tenant-id trust, role-mismatch, and state-changing endpoints — with a reproducible test matrix.</p>
+        <ul class="mini">
+          <li><strong>Planned:</strong> threat model, vulnerable/secure fixtures, evidence, remediation checklist.</li>
+          <li><strong>Status:</strong> being built on top of the authz-diff test corpus.</li>
+        </ul>
+        <div class="card-links">
+          <span class="text-link muted">Full write-up: coming soon</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="research-note reveal">I publish research only when it includes a reproducible environment or verifiable technical evidence. Lab CTFs are kept separate below.</p>
+  </div>
+</section>
+
+<section class="section" id="labs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2><span class="num">04</span>Lab Writeups</h2>
+      <p>201 documented debriefs (200 unique challenges) — kept as a training log, not the headline. Each maps an exploit primitive to the real-world bug class it transfers to.</p>
+    </div>
+
+    <div class="labs-layout reveal">
+      <div class="labs-summary">
+        <div class="domain"><span class="name">Web / API</span><span class="track"><span class="bar" data-width="100"></span></span><span class="count">109</span></div>
+        <div class="domain"><span class="name">Hardware / ICS</span><span class="track"><span class="bar" data-width="26"></span></span><span class="count">28</span></div>
+        <div class="domain"><span class="name">Pwn</span><span class="track"><span class="bar" data-width="10"></span></span><span class="count">11</span></div>
+        <div class="domain"><span class="name">Reversing / GamePwn</span><span class="track"><span class="bar" data-width="10"></span></span><span class="count">11</span></div>
+        <div class="domain"><span class="name">Crypto</span><span class="track"><span class="bar" data-width="7"></span></span><span class="count">8</span></div>
+        <div class="domain"><span class="name">Blockchain</span><span class="track"><span class="bar" data-width="7"></span></span><span class="count">8</span></div>
+        <div class="domain"><span class="name">Active Directory</span><span class="track"><span class="bar" data-width="6"></span></span><span class="count">6</span></div>
+        <div class="domain"><span class="name">Cloud / IAM</span><span class="track"><span class="bar" data-width="3"></span></span><span class="count">3</span></div>
+        <div class="domain"><span class="name">+ 6 more domains</span><span class="track"><span class="bar" data-width="8"></span></span><span class="count">17</span></div>
+      </div>
+      <div class="diff-wrap">
+        <div class="diff-stack" aria-hidden="true">
+          <span class="seg easy" style="flex:98"></span>
+          <span class="seg medium" style="flex:63"></span>
+          <span class="seg hard" style="flex:19"></span>
+          <span class="seg insane" style="flex:6"></span>
+          <span class="seg entry" style="flex:15"></span>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card" style="--c: var(--easy)"><div class="k">98</div><div class="d">Easy</div></div>
+          <div class="diff-card" style="--c: var(--medium)"><div class="k">63</div><div class="d">Medium</div></div>
+          <div class="diff-card" style="--c: var(--hard)"><div class="k">19</div><div class="d">Hard</div></div>
+          <div class="diff-card" style="--c: var(--insane)"><div class="k">6</div><div class="d">Insane</div></div>
+          <div class="diff-card" style="--c: var(--amber)"><div class="k">15</div><div class="d">Entry-tier</div></div>
+        </div>
+        <p class="muted small-note">Full per-lab debriefs are maintained in my private working notes; representative transferable techniques are published below.</p>
       </div>
     </div>
   </div>
 </section>
-
 <section class="section" id="techniques">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">03</span>Technique bank</h2>
-      <p>Representative primitives from the debriefs. Each card is the transferable lesson — the part that applies to a real target, not the CTF wrapper.</p>
+      <h2><span class="num">05</span>Technique Bank</h2>
+      <p>Representative primitives extracted from lab work. Each card is the transferable lesson — the part that applies to a real target, not the CTF wrapper.</p>
     </div>
 
     <div class="filters reveal">
@@ -538,57 +678,27 @@ ad <span class="k">6</span> · cloud <span class="k">3</span> …
   </div>
 </section>
 
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2><span class="num">04</span>Projects</h2>
-      <p>Public tools and labs that turn the technique bank into shipped, reviewable work.</p>
-    </div>
-    <div class="grid reveal">
-      <article class="tech">
-        <div class="tech-top"><span class="badge web">Security Tooling</span><span class="diff easy">Python</span></div>
-        <h3><a href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">authz-diff</a></h3>
-        <p>Replay API endpoints across roles and flag IDOR/BOLA and missing-auth gaps. OpenAPI/endpoint-list input, role-based replay, and HTML/JSON/Markdown reports.</p>
-        <div class="lab"><code>API security</code> <code>BOLA</code> <code>CLI</code></div>
-      </article>
-      <article class="tech">
-        <div class="tech-top"><span class="badge cloud">Cloud Security</span><span class="diff medium">Terraform</span></div>
-        <h3><a href="https://github.com/astrakp/vuln-aws-lab" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">vuln-aws-lab</a></h3>
-        <p>Intentionally vulnerable AWS lab (LocalStack): SSRF &rarr; IMDS credential theft, over-permissive IAM, public S3, plus exploit walkthrough and Sigma/CloudTrail detections.</p>
-        <div class="lab"><code>AWS</code> <code>SSRF</code> <code>detections</code></div>
-      </article>
-      <article class="tech">
-        <div class="tech-top"><span class="badge rev">Research</span><span class="diff hard">201 labs</span></div>
-        <h3><a href="https://astrakp.github.io" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Lab debrief bank</a></h3>
-        <p>200+ documented debriefs across web, cloud, AD, blockchain, crypto, hardware/ICS, forensics, and reversing — each mapped to a real-world bug class.</p>
-        <div class="lab"><code>writeups</code> <code>method</code></div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<section class="section" id="method">
+<section class="section" id="about">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">05</span>Method</h2>
-      <p>How the lab bank turns into transferable judgment.</p>
+      <h2><span class="num">06</span>About &amp; Method</h2>
+      <p>How I work: reproduce before theorizing, map the trust boundary, and ship defensible artifacts.</p>
     </div>
-    <div class="method-grid reveal">
-      <div class="method">
-        <h3>Reproduce, don't assume</h3>
-        <p>Confirm the primitive with the smallest possible request before building a chain. A working PoC beats a convincing theory every time.</p>
+    <div class="method-flow reveal">
+      <div class="method-item"><span class="mnum">01</span><h3>Reproduce, don’t assume</h3><p>Confirm the primitive with the smallest possible request before building a chain. A working PoC beats a convincing theory.</p></div>
+      <div class="method-item"><span class="mnum">02</span><h3>Map the trust boundary</h3><p>Find where validation stops and raw data starts — parent/child process, proxy/origin, client/server, tenant/tenant. Bugs live on the seam.</p></div>
+      <div class="method-item"><span class="mnum">03</span><h3>Turn it into engineering</h3><p>Every debrief and investigation ends with a transferable bug class, a testable artifact, or a tool improvement — not just a flag.</p></div>
+      <div class="method-item"><span class="mnum">04</span><h3>Document limitations</h3><p>State what a tool or test does not cover. Honest boundaries are part of technically defensible work.</p></div>
+    </div>
+    <div class="skills reveal">
+      <div>
+        <h4>Focus</h4>
+        <p>Web &amp; API security · Authorization testing (BOLA/IDOR) · Security automation · Cloud/IAM · Secure coding</p>
       </div>
-      <div class="method">
-        <h3>Map the trust boundary</h3>
-        <p>Find where validation stops and raw data starts — parent vs child process, proxy vs origin, client vs server. Bugs live on the seam.</p>
-      </div>
-      <div class="method">
-        <h3>Port the primitive</h3>
-        <p>Every debrief ends with the real-world class it belongs to. A CTF trick is only valuable once it becomes a checklist item for a production target.</p>
-      </div>
-      <div class="method">
-        <h3>Write the debrief</h3>
-        <p>Documenting root cause and impact forces precision. The technique bank is the compounding output of that discipline.</p>
+      <div>
+        <h4>Tooling</h4>
+        <p>Burp Suite · nuclei · ffuf · sqlmap · Python · Semgrep · Terraform · Foundry · Ghidra · BloodHound · Certipy · Impacket</p>
       </div>
     </div>
   </div>
@@ -596,16 +706,16 @@ ad <span class="k">6</span> · cloud <span class="k">3</span> …
 
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="section-head reveal">
-      <h2><span class="num">06</span>Contact</h2>
-      <p>Open to security research, bug bounty collaboration, and application security work.</p>
-    </div>
     <div class="contact-card reveal">
-      <p>Offensive security researcher building depth across web, cloud, and low-level systems. Open to research collaboration and application security work. The full debrief bank and tooling live on GitHub.</p>
-      <div class="contact-links">
-        <a class="btn primary" href="https://github.com/astrakp" target="_blank" rel="noopener">GitHub @astrakp</a>
-        <a class="btn" href="mailto:astrakp361@gmail.com">Email</a>
-        <a class="btn" href="resume.html">Résumé</a>
+      <div>
+        <span class="eyebrow">07 · Contact</span>
+        <h2>Open to AppSec, API security, and security engineering work.</h2>
+        <p>I’m interested in application security engineering, API security testing, and research collaboration. The full tooling and debrief work lives on GitHub.</p>
+        <div class="cta-row contact-links">
+          <a class="btn primary" href="mailto:astrakp361@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/astrakp" target="_blank" rel="noopener">GitHub @astrakp ↗</a>
+          <a class="btn" href="resume.html">Résumé →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -613,10 +723,10 @@ ad <span class="k">6</span> · cloud <span class="k">3</span> …
 
 </main>
 
-<footer>
+<footer class="footer">
   <div class="wrap">
-    <span>© <span id="year">2026</span> Kapil Dabhade · Security Research · <a href="resume.html">Résumé</a></span>
-    <span class="warn">All work performed in authorized lab environments. Flags, credentials, and user data are omitted.</span>
+    <p>© 2026 Kapil Dabhade · Application Security &amp; Research · <a href="resume.html">Résumé</a></p>
+    <p class="muted">All lab and research work performed in authorized environments. Flags, credentials, and user data are omitted.</p>
   </div>
 </footer>
 
