@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>authz-diff report</title>
+<style>
+    body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0d1117;color:#e6edf3;margin:0;padding:32px;line-height:1.55}
+    .wrap{max-width:1040px;margin:0 auto}h1{font-size:22px;margin:0 0 8px}h2{font-size:16px;margin:28px 0 12px;border-bottom:1px solid #30363d;padding-bottom:6px}
+    h3{font-size:14px;margin:20px 0 6px}code{background:#161b22;padding:2px 5px;border-radius:4px}
+    .meta{color:#8b949e;font-size:13px;margin:0 0 18px}.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;margin-right:6px}
+    .HIGH,.CRITICAL{background:#3d1418;color:#ff7b72}.MEDIUM{background:#3b2b10;color:#e3b341}.LOW,.INFO{background:#132b3d;color:#79c0ff}
+    table{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0 14px}
+    th,td{border:1px solid #30363d;padding:6px 10px;text-align:left}th{background:#161b22;color:#8b949e}td.num,th.num{text-align:right}
+    .msg{font-size:13px}.rem{color:#8b949e;font-size:12px}.note{color:#8b949e;font-size:12px;border-top:1px solid #30363d;padding-top:12px;margin-top:28px}
+    </style></head><body><div class="wrap">
+<h1>authz-diff report</h1>
+<p class="meta">Base URL: <code>http://127.0.0.1:5005</code> · Roles: <code>anon</code>, <code>userA</code>, <code>userB</code>, <code>admin</code> · Endpoints tested: 4 · Findings: 8</p>
+<h2>Findings</h2>
+<h3>1. <span class="badge HIGH">HIGH</span> <code>missing_auth</code> — <code>getUserById</code></h3>
+<p class="msg">Endpoint returns 200 for unauthenticated role &#x27;anon&#x27;. If this is not intentionally public, authentication is missing.</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">68</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec.</p>
+<h3>2. <span class="badge HIGH">HIGH</span> <code>potential_bola</code> — <code>getUserById</code></h3>
+<p class="msg">Role &#x27;userA&#x27; can access object owned by &#x27;userB&#x27; (same response fingerprint). This is strong BOLA/IDOR evidence.</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">68</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID.</p>
+<h3>3. <span class="badge HIGH">HIGH</span> <code>potential_bola</code> — <code>getUserById</code></h3>
+<p class="msg">Role &#x27;admin&#x27; can access object owned by &#x27;userB&#x27; (same response fingerprint). This is strong BOLA/IDOR evidence.</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">68</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">68</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID.</p>
+<h3>4. <span class="badge HIGH">HIGH</span> <code>missing_auth</code> — <code>listUsersAdmin</code></h3>
+<p class="msg">Endpoint returns 200 for unauthenticated role &#x27;anon&#x27;. If this is not intentionally public, authentication is missing.</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">156</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">156</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">156</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">156</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec.</p>
+<h3>5. <span class="badge HIGH">HIGH</span> <code>missing_auth</code> — <code>changeEmail</code></h3>
+<p class="msg">Endpoint returns 200 for unauthenticated role &#x27;anon&#x27;. If this is not intentionally public, authentication is missing.</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">92</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec.</p>
+<h3>6. <span class="badge HIGH">HIGH</span> <code>potential_bola</code> — <code>changeEmail</code></h3>
+<p class="msg">Role &#x27;userA&#x27; can access object owned by &#x27;userB&#x27; (same response fingerprint). This is strong BOLA/IDOR evidence.</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">92</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID.</p>
+<h3>7. <span class="badge HIGH">HIGH</span> <code>potential_bola</code> — <code>changeEmail</code></h3>
+<p class="msg">Role &#x27;admin&#x27; can access object owned by &#x27;userB&#x27; (same response fingerprint). This is strong BOLA/IDOR evidence.</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">92</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID.</p>
+<h3>8. <span class="badge MEDIUM">MEDIUM</span> <code>state_change_without_clear_auth_boundary</code> — <code>changeEmail</code></h3>
+<p class="msg">State-changing POST succeeded for roles: anon, userA, userB, admin. Confirm authorization is enforced (not just authentication).</p>
+<table><thead><tr><th>Role</th><th class="num">Status</th><th class="num">Length</th><th>Error</th></tr></thead><tbody><tr><td>anon</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userA</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>userB</td><td class="num">200</td><td class="num">92</td><td></td></tr><tr><td>admin</td><td class="num">200</td><td class="num">92</td><td></td></tr></tbody></table>
+<p class="rem">Remediation: Enforce authentication and object/role authorization on mutating endpoints; require CSRF protections where applicable.</p>
+<h2>Endpoint matrix</h2>
+<table><thead><tr><th>Endpoint</th><th>Method</th><th class="num">anon</th><th class="num">userA</th><th class="num">userB</th><th class="num">admin</th><th class="num">Flags</th></tr></thead><tbody><tr><td>&lt;code&gt;/api/v1/profile&lt;/code&gt;</td><td>GET</td><td class="num">401</td><td class="num">200</td><td class="num">200</td><td class="num">200</td><td class="num">0</td></tr><tr><td>&lt;code&gt;/api/v1/users/{id}&lt;/code&gt;</td><td>GET</td><td class="num">200</td><td class="num">200</td><td class="num">200</td><td class="num">200</td><td class="num">3</td></tr><tr><td>&lt;code&gt;/api/v1/admin/users&lt;/code&gt;</td><td>GET</td><td class="num">200</td><td class="num">200</td><td class="num">200</td><td class="num">200</td><td class="num">1</td></tr><tr><td>&lt;code&gt;/api/v1/users/{id}/email&lt;/code&gt;</td><td>POST</td><td class="num">200</td><td class="num">200</td><td class="num">200</td><td class="num">200</td><td class="num">4</td></tr></tbody></table>
+<p class="note">Heuristic triage only — confirm exploitability and authorization before reporting.</p>
+</div></body></html>

@@ -4,40 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Résumé · Kapil Dabhade</title>
-<meta name="description" content="Résumé of Kapil Dabhade — offensive security researcher focused on web, API, and cloud application security.">
+<meta name="description" content="Résumé of Kapil Dabhade — Application Security Engineer & Security Researcher focused on web/API security, authorization testing, and security automation.">
 <link rel="canonical" href="https://astrakp.github.io/resume.html">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#f8f9fb">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Résumé · Kapil Dabhade">
-<meta property="og:description" content="Application security engineer & security researcher — web/API authorization testing, security automation, and reproducible research.">
+<meta property="og:description" content="Application Security Engineer & Security Researcher — web/API authorization testing, security automation, and reproducible research.">
 <meta property="og:url" content="https://astrakp.github.io/resume.html">
 <meta property="og:image" content="https://astrakp.github.io/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://astrakp.github.io/assets/social-card.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="resume-page">
 
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" id="progress"></div>
-<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 <a class="to-top" href="#top" id="to-top" aria-label="Back to top">↑</a>
 
 <nav class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html">Kapil Dabhade <span class="dot">_</span> <small>astrakp</small></a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Kapil Dabhade <small>astrakp</small></a>
     <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="nav-links">
+      <a href="index.html#featured">Featured</a>
       <a href="index.html#projects">Projects</a>
       <a href="index.html#research">Research</a>
-      <a href="index.html#labs">Lab Writeups</a>
-      <a href="index.html#techniques">Technique Bank</a>
+      <a href="index.html#expertise">Expertise</a>
+      <a href="index.html#techniques">Knowledge Base</a>
       <a href="index.html#about">About</a>
       <a href="resume.html" class="active">Résumé</a>
       <a href="index.html#contact">Contact</a>
@@ -46,180 +43,100 @@
 </nav>
 
 <main id="main">
-<header class="resume-hero" id="top">
-  <div class="wrap">
-    <div class="resume-head reveal">
-      <div class="resume-ident">
-        <h1>Kapil Dabhade</h1>
-        <div class="role">Application Security Engineer &amp; Security Researcher · Web, API &amp; Authorization Testing</div>
-        <div class="resume-contact">
-          <a href="mailto:astrakp361@gmail.com">astrakp361@gmail.com</a>
-          <span class="sep">·</span>
-          <a href="https://github.com/astrakp" target="_blank" rel="noopener">github.com/astrakp</a>
-          <span class="sep">·</span>
-          <a href="https://astrakp.github.io" target="_blank" rel="noopener">astrakp.github.io</a>
-        </div>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <span class="eyebrow">Résumé</span>
+      <h1>Kapil Dabhade</h1>
+      <p class="role-line">Application Security Engineer &amp; Security Researcher · Web, API &amp; Authorization Testing</p>
+      <p class="lead" style="max-width:760px">Security tooling, API security, and reproducible authorization research.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="assets/kapil-dabhade-resume.pdf" download>Download PDF</a>
+        <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+        <a class="btn" href="https://github.com/astrakp" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="mailto:astrakp361@gmail.com">Email</a>
       </div>
-      <div class="resume-actions no-print">
-        <button class="btn primary" type="button" onclick="window.print()">Save as PDF</button>
-        <a class="btn" href="index.html">← Portfolio</a>
-      </div>
+      <p class="print-note" style="margin-top:14px">Contact: <a href="mailto:astrakp361@gmail.com">astrakp361@gmail.com</a> · <a href="https://github.com/astrakp" target="_blank" rel="noopener">github.com/astrakp</a> · <a href="https://astrakp.github.io" target="_blank" rel="noopener">astrakp.github.io</a></p>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="wrap">
-  <div class="resume-body">
+  <div class="wrap resume-layout">
 
-    <section class="rsection reveal">
+    <section class="resume-section">
       <h2>Summary</h2>
-      <p>Application security engineer and security researcher focused on web and API vulnerabilities, authorization testing, and security automation. I build open-source security tooling and produce reproducible investigations. Shipped projects include <code>authz-diff</code> (API authorization testing, tested in CI) and <code>vuln-aws-lab</code> (reproducible cloud attack-path and detection lab). Backed by 201 documented lab debriefs mapping exploit primitives to real-world bug classes.</p>
+      <p>Application Security Engineer and security researcher focused on web/API security, authorization testing, and security automation. I build open-source tooling and reproducible lab studies: <strong>authz-diff</strong> (API authorization testing framework, 20 tests, CI across Python 3.10–3.13) and <strong>vuln-aws-lab</strong> (reproducible cloud attack-path and detection lab). Backed by a private training log of 201 documented lab debriefs mapping exploit primitives to real-world bug classes.</p>
     </section>
 
-    <section class="rsection reveal">
+    <section class="resume-section">
       <h2>Projects</h2>
       <div class="entry">
-        <div class="entry-top">
-          <h3><a href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">authz-diff</a> — API authorization testing framework</h3>
-          <span class="when">Python · Open source</span>
-        </div>
-        <div class="where">Flagship · Web / API Security</div>
+        <h3><a href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">authz-diff</a> — API authorization testing framework</h3>
+        <div class="entry-meta">Python · MIT · <a href="https://github.com/astrakp/authz-diff" target="_blank" rel="noopener">github.com/astrakp/authz-diff</a></div>
         <ul>
-          <li>Replays endpoints across multiple identities, resolving object IDs per role to test cross-principal (BOLA/IDOR) access.</li>
-          <li>Evidence-backed findings: response fingerprints, resolved URLs, redacted <code>curl</code> repros, JSON/Markdown/HTML reports.</li>
-          <li>Safe-by-default (<code>--dry-run</code>, request caps), 20 automated tests, GitHub Actions CI (Python 3.10–3.13), zero runtime deps.</li>
-          <li>Reproducible two-tenant benchmark: 3/3 flaws detected, 0 false positives on controls, ~2 ms in-process; evidence-class tagging and redacted curl repros.</li>
+          <li>Replays OpenAPI/endpoints across multiple identities, resolving object IDs per role to test BOLA/IDOR and missing-authorization cases.</li>
+          <li>Evidence-first findings: status/length/normalized body fingerprint, evidence class, confidence, redacted <code>curl</code> repro; JSON/Markdown/HTML reports.</li>
+          <li>Safe-by-default controls (<code>--dry-run</code>, request caps, method allowlist, TLS verification on) and <code>--fail-on</code> CI threshold.</li>
+          <li>20 automated tests and a reproducible two-tenant benchmark (30 requests, 3/3 labeled flaws detected, 0/3 false positives on controls) enforced in GitHub Actions across Python 3.10–3.13.</li>
         </ul>
       </div>
       <div class="entry">
-        <div class="entry-top">
-          <h3><a href="https://github.com/astrakp/vuln-aws-lab" target="_blank" rel="noopener">vuln-aws-lab</a> — Cloud security research environment</h3>
-          <span class="when">Terraform · LocalStack</span>
-        </div>
-        <div class="where">Cloud / IAM Security</div>
+        <h3><a href="https://github.com/astrakp/vuln-aws-lab" target="_blank" rel="noopener">vuln-aws-lab</a> — Cloud security research environment</h3>
+        <div class="entry-meta">Terraform · LocalStack · Docker · <a href="https://github.com/astrakp/vuln-aws-lab" target="_blank" rel="noopener">github.com/astrakp/vuln-aws-lab</a></div>
         <ul>
-          <li>Reproducible SSRF → IMDS credential theft, over-permissive IAM, and public S3 scenarios.</li>
-          <li>Exploit walkthrough paired with Sigma / CloudTrail detections and remediation notes.</li>
+          <li>Reproducible SSRF → instance-metadata credential exposure, over-permissive IAM, and public S3 misconfiguration scenarios.</li>
+          <li>Exploit walkthrough paired with CloudTrail/Sigma detection artifacts and remediation notes.</li>
         </ul>
       </div>
     </section>
 
-    <section class="rsection reveal">
-      <h2>Lab Program</h2>
-      <p>Self-directed offensive-security program built on documented, reproducible labs. Each entry has a written debrief covering root cause, exploit path, and the real-world bug class the primitive transfers to — turning lab techniques into reusable checklists.</p>
-      <div class="training-stats">
-        <div class="tchip"><b>201</b>documented debriefs</div>
-        <div class="tchip"><b>200</b>unique challenges</div>
-        <div class="tchip"><b>14</b>domains covered</div>
-        <div class="tchip"><b>25</b>hard + insane labs</div>
-      </div>
-      <p style="margin-top:16px">Coverage: web/API (109), hardware/ICS (28), pwn (11), reversing/gamepwn (11), crypto (8), blockchain (8), Active Directory (6), cloud/IAM (3), and 6 more domains — coding, host priv-esc, forensics, OSINT, quantum, mobile (17).</p>
-      <p style="margin-top:12px">Difficulty mix: 98 Easy, 63 Medium, 19 Hard, 6 Insane, plus 15 entry-tier (Very Easy / Easy–Medium).</p>
+    <section class="resume-section">
+      <h2>Research &amp; Technical Writing</h2>
+      <ul>
+        <li><strong>Broken Object Level Authorization in REST APIs</strong> (Dec 2026) — controlled two-tenant study: 3 flaws/3 controls, 5 identities, 30 requests; 100% detection, 0% false positives on the fixture. <a href="https://github.com/astrakp/authz-diff/blob/main/docs/research/multi-tenant-authorization.md" target="_blank" rel="noopener">Case study ↗</a></li>
+        <li><strong>Authorization inconsistencies across user roles</strong> — cross-role response diffing methodology and evidence model. <a href="https://github.com/astrakp/authz-diff#readme" target="_blank" rel="noopener">README ↗</a></li>
+        <li><strong>SSRF to cloud credential exposure: attack path &amp; detection</strong> — LocalStack lab with exploit path and detection/remediation notes. <a href="https://github.com/astrakp/vuln-aws-lab#readme" target="_blank" rel="noopener">Lab ↗</a></li>
+      </ul>
     </section>
 
-    <section class="rsection reveal">
-      <h2>Skills</h2>
-      <dl class="skill-list">
-        <div class="skill-row"><dt>Web / API</dt><dd>SQLi, XSS, SSRF, SSTI, XXE, IDOR, JWT/OAuth flaws, prototype pollution, request smuggling, file-upload RCE, race conditions, GraphQL abuse</dd></div>
-        <div class="skill-row"><dt>Cloud / IAM</dt><dd>AWS Cognito/IAM misconfiguration, S3 ACLs, metadata SSRF, Kubernetes/kubelet escape paths</dd></div>
-        <div class="skill-row"><dt>Active Directory</dt><dd>ACL abuse, ADCS, Kerberos, DCOM/WMI lateral movement</dd></div>
-        <div class="skill-row"><dt>Blockchain</dt><dd>Solidity overflow, delegatecall/CREATE address control, <code>abi.encodePacked</code> collisions, weak on-chain randomness</dd></div>
-        <div class="skill-row"><dt>Crypto</dt><dd>RSA homomorphism/shared-prime recovery, hash length extension, biased RNG, Pohlig–Hellman</dd></div>
-        <div class="skill-row"><dt>Forensics / Reversing</dt><dd>Network &amp; memory forensics, malware triage, binary unpacking, client-side secret recovery</dd></div>
-        <div class="skill-row"><dt>Hardware / ICS</dt><dd>Modbus/PLC gateways, logic-analyzer capture decoding, PCB/Gerber and side-channel analysis</dd></div>
-        <div class="skill-row"><dt>Tooling</dt><dd>Burp Suite, nuclei, ffuf, nmap, sqlmap, BloodHound, Certipy, Impacket, Ghidra, pwntools, Foundry, Semgrep</dd></div>
-        <div class="skill-row"><dt>Reporting</dt><dd>CVSS 3.1 scoring, reproducible PoCs, debrief writing, evidence packaging</dd></div>
+    <section class="resume-section">
+      <h2>Training (authorized lab program)</h2>
+      <p>Self-directed program in authorized environments. 201 documented debriefs (200 unique challenges) across 14 domains; each maps an exploit primitive to a real-world bug class, root cause, and remediation. Private notes, not published.</p>
+      <dl class="kv" style="margin-top:14px">
+        <dt>Coverage</dt><dd>Web/API (109), hardware/ICS (28), pwn (11), reversing/gamepwn (11), crypto (8), blockchain (8), Active Directory (6), cloud/IAM (3), coding/host/forensics/OSINT/quantum/mobile (17).</dd>
+        <dt>Difficulty mix</dt><dd>98 Easy, 63 Medium, 19 Hard, 6 Insane, 15 entry-tier (201 total).</dd>
       </dl>
     </section>
 
-    <section class="rsection reveal">
-      <h2>Selected Lab Techniques</h2>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>JWT <code>alg:none</code> &amp; OAuth state abuse</h3>
-          <span class="when">Medium</span>
-        </div>
-        <div class="where">Web / API</div>
-        <ul>
-          <li>If the verifier does not pin accepted algorithms, forge claims with <code>alg:none</code> and an empty signature.</li>
-          <li>Static, unsigned <code>state</code> values enable CSRF and authorization-code interception chains.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>Server Actions SSRF &amp; duplicate-param type confusion</h3>
-          <span class="when">Medium</span>
-        </div>
-        <div class="where">Web / API</div>
-        <ul>
-          <li>Relative <code>redirect()</code> inside a <code>"use server"</code> action resolves against the user-controlled <code>Host</code> header (CVE-2024-34351).</li>
-          <li><code>?id=1&amp;id=2</code> becomes an array in Node/Express, flipping <code>.includes()</code>, regex <code>.test()</code>, and string concatenation.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>Logon-script ACL hijack &amp; ADCS abuse</h3>
-          <span class="when">Hard</span>
-        </div>
-        <div class="where">Active Directory</div>
-        <ul>
-          <li>Writable logon-script or template ACLs on a user/computer object give code execution at next logon.</li>
-          <li>ESC-class certificate-template misconfigurations issue usable certificates for privilege escalation.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3><code>abi.encodePacked</code> collisions &amp; delegatecall control</h3>
-          <span class="when">Hard</span>
-        </div>
-        <div class="where">Blockchain</div>
-        <ul>
-          <li>Packed encoding of dynamic types produces hash collisions usable for signature or authorization bypass.</li>
-          <li>User-controlled <code>delegatecall</code> / <code>CREATE</code> addresses turn storage writes into contract takeover.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>RSA shared-prime recovery &amp; biased RNG</h3>
-          <span class="when">Medium</span>
-        </div>
-        <div class="where">Crypto</div>
-        <ul>
-          <li>Recovering a common factor from two moduli, or predicting a biased/truncated RNG, recovers keys without brute force.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-top">
-          <h3>Modbus / PLC gateway abuse</h3>
-          <span class="when">Hard</span>
-        </div>
-        <div class="where">Hardware / ICS</div>
-        <ul>
-          <li>Unauthenticated Modbus register writes and decoded logic-analyzer captures expose control-loop manipulation paths.</li>
-        </ul>
-      </div>
+    <section class="resume-section">
+      <h2>Skills</h2>
+      <dl class="kv">
+        <dt>Web / API</dt><dd>Authorization testing (BOLA/IDOR), missing-auth/role inconsistencies, OpenAPI-driven testing, JWT/OAuth, SSRF, SSTI, XXE, injection, prototype pollution, request smuggling, file-upload RCE.</dd>
+        <dt>Security tooling</dt><dd>Python, CLI design, test/benchmark-driven development, CI (GitHub Actions), JSON/HTML/Markdown reporting, Burp Suite, nuclei, ffuf, sqlmap, Semgrep.</dd>
+        <dt>Cloud / IAM</dt><dd>AWS IAM/Cognito/S3, metadata SSRF, Terraform, LocalStack, Kubernetes RBAC/kubelet boundaries, CloudTrail/Sigma detections.</dd>
+        <dt>Also practiced</dt><dd>Active Directory (ACL/ADCS/Kerberos), blockchain/smart-contract review, crypto misuse, reversing/forensics, hardware/ICS protocol analysis.</dd>
+      </dl>
     </section>
 
-    <section class="rsection reveal">
-      <h2>Method</h2>
-      <p>Each debrief follows the same discipline: confirm the primitive with the smallest possible request; map where validation stops and raw data begins; port the primitive to the real-world bug class it belongs to; then write up root cause and impact precisely enough to reproduce.</p>
-      <p class="resume-note">All work performed in authorized lab environments. Flags, credentials, and user data are omitted.</p>
+    <section class="resume-section">
+      <h2>Links</h2>
+      <dl class="kv">
+        <dt>GitHub</dt><dd><a href="https://github.com/astrakp" target="_blank" rel="noopener">github.com/astrakp</a></dd>
+        <dt>Portfolio</dt><dd><a href="https://astrakp.github.io" target="_blank" rel="noopener">astrakp.github.io</a></dd>
+        <dt>Email</dt><dd><a href="mailto:astrakp361@gmail.com">astrakp361@gmail.com</a></dd>
+        <dt>Résumé PDF</dt><dd><a href="assets/kapil-dabhade-resume.pdf">Download PDF</a></dd>
+      </dl>
     </section>
 
   </div>
-</div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Kapil Dabhade · Security Research</span>
-    <span class="warn">All work performed in authorized lab environments. Flags, credentials, and user data are omitted.</span>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> Kapil Dabhade</span>
+    <span class="footer-links">
+      <a href="https://github.com/astrakp" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:astrakp361@gmail.com">Email</a>
+      <a href="index.html">Portfolio</a>
+    </span>
   </div>
 </footer>
 

@@ -147,15 +147,17 @@
 
   /* ---- Scroll reveal ---- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window) {
-    var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (r) { rio.observe(r); });
-  } else {
-    reveals.forEach(function (r) { r.classList.add('in'); });
+  if (reveals.length) {
+    if ('IntersectionObserver' in window) {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(function (r) { rio.observe(r); });
+    } else {
+      reveals.forEach(function (r) { r.classList.add('in'); });
+    }
   }
 
   /* ---- Footer year ---- */

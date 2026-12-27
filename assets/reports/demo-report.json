@@ -1,0 +1,1108 @@
+{
+  "base_url": "http://127.0.0.1:5005",
+  "roles": [
+    "anon",
+    "userA",
+    "userB",
+    "admin"
+  ],
+  "endpoint_count": 4,
+  "endpoint_skipped": 0,
+  "request_count": 16,
+  "finding_count": 8,
+  "findings": [
+    {
+      "severity": "HIGH",
+      "kind": "missing_auth",
+      "endpoint": "getUserById",
+      "message": "Endpoint returns 200 for unauthenticated role 'anon'. If this is not intentionally public, authentication is missing.",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        }
+      },
+      "confidence": "medium",
+      "evidence_class": "unauthenticated_success",
+      "remediation": "Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec."
+    },
+    {
+      "severity": "HIGH",
+      "kind": "potential_bola",
+      "endpoint": "getUserById",
+      "message": "Role 'userA' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        }
+      },
+      "confidence": "high",
+      "evidence_class": "fingerprint_match",
+      "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+    },
+    {
+      "severity": "HIGH",
+      "kind": "potential_bola",
+      "endpoint": "getUserById",
+      "message": "Role 'admin' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        }
+      },
+      "confidence": "high",
+      "evidence_class": "fingerprint_match",
+      "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+    },
+    {
+      "severity": "HIGH",
+      "kind": "missing_auth",
+      "endpoint": "listUsersAdmin",
+      "message": "Endpoint returns 200 for unauthenticated role 'anon'. If this is not intentionally public, authentication is missing.",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+          "error": null
+        }
+      },
+      "confidence": "medium",
+      "evidence_class": "unauthenticated_success",
+      "remediation": "Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec."
+    },
+    {
+      "severity": "HIGH",
+      "kind": "missing_auth",
+      "endpoint": "changeEmail",
+      "message": "Endpoint returns 200 for unauthenticated role 'anon'. If this is not intentionally public, authentication is missing.",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        }
+      },
+      "confidence": "medium",
+      "evidence_class": "unauthenticated_success",
+      "remediation": "Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec."
+    },
+    {
+      "severity": "HIGH",
+      "kind": "potential_bola",
+      "endpoint": "changeEmail",
+      "message": "Role 'userA' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        }
+      },
+      "confidence": "high",
+      "evidence_class": "fingerprint_match",
+      "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+    },
+    {
+      "severity": "HIGH",
+      "kind": "potential_bola",
+      "endpoint": "changeEmail",
+      "message": "Role 'admin' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        }
+      },
+      "confidence": "high",
+      "evidence_class": "fingerprint_match",
+      "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+    },
+    {
+      "severity": "MEDIUM",
+      "kind": "state_change_without_clear_auth_boundary",
+      "endpoint": "changeEmail",
+      "message": "State-changing POST succeeded for roles: anon, userA, userB, admin. Confirm authorization is enforced (not just authentication).",
+      "evidence": {
+        "anon": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userA": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "userB": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        },
+        "admin": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+          "error": null
+        }
+      },
+      "confidence": "low",
+      "evidence_class": "uniform_success",
+      "remediation": "Enforce authentication and object/role authorization on mutating endpoints; require CSRF protections where applicable."
+    }
+  ],
+  "results": [
+    {
+      "endpoint": "getProfile",
+      "method": "GET",
+      "path": "/api/v1/profile",
+      "resolved_paths": {
+        "anon": "/api/v1/profile",
+        "userA": "/api/v1/profile",
+        "userB": "/api/v1/profile",
+        "admin": "/api/v1/profile"
+      },
+      "public": false,
+      "owner_role": "",
+      "responses": {
+        "anon": {
+          "status": 401,
+          "length": 25,
+          "content_type": "application/json",
+          "body_preview": "{\"error\": \"unauthorized\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "25"
+          },
+          "error": null,
+          "body_sha256": "782eeaa7f1915f67",
+          "url": "http://127.0.0.1:5005/api/v1/profile",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/profile -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'"
+        },
+        "userA": {
+          "status": 200,
+          "length": 52,
+          "content_type": "application/json",
+          "body_preview": "{\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "52"
+          },
+          "error": null,
+          "body_sha256": "517f511217056f04",
+          "url": "http://127.0.0.1:5005/api/v1/profile",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/profile -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        },
+        "userB": {
+          "status": 200,
+          "length": 52,
+          "content_type": "application/json",
+          "body_preview": "{\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "52"
+          },
+          "error": null,
+          "body_sha256": "517f511217056f04",
+          "url": "http://127.0.0.1:5005/api/v1/profile",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/profile -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        },
+        "admin": {
+          "status": 200,
+          "length": 52,
+          "content_type": "application/json",
+          "body_preview": "{\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "52"
+          },
+          "error": null,
+          "body_sha256": "517f511217056f04",
+          "url": "http://127.0.0.1:5005/api/v1/profile",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/profile -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        }
+      },
+      "findings": []
+    },
+    {
+      "endpoint": "getUserById",
+      "method": "GET",
+      "path": "/api/v1/users/{id}",
+      "resolved_paths": {
+        "anon": "/api/v1/users/2",
+        "userA": "/api/v1/users/2",
+        "userB": "/api/v1/users/2",
+        "admin": "/api/v1/users/2"
+      },
+      "public": false,
+      "owner_role": "userB",
+      "responses": {
+        "anon": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_preview": "{\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "68"
+          },
+          "error": null,
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'"
+        },
+        "userA": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_preview": "{\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "68"
+          },
+          "error": null,
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        },
+        "userB": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_preview": "{\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "68"
+          },
+          "error": null,
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        },
+        "admin": {
+          "status": 200,
+          "length": 68,
+          "content_type": "application/json",
+          "body_preview": "{\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "68"
+          },
+          "error": null,
+          "body_sha256": "ffbd5d8c8e94e536",
+          "url": "http://127.0.0.1:5005/api/v1/users/2",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        }
+      },
+      "findings": [
+        {
+          "severity": "HIGH",
+          "kind": "missing_auth",
+          "endpoint": "getUserById",
+          "message": "Endpoint returns 200 for unauthenticated role 'anon'. If this is not intentionally public, authentication is missing.",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            }
+          },
+          "confidence": "medium",
+          "evidence_class": "unauthenticated_success",
+          "remediation": "Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec."
+        },
+        {
+          "severity": "HIGH",
+          "kind": "potential_bola",
+          "endpoint": "getUserById",
+          "message": "Role 'userA' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            }
+          },
+          "confidence": "high",
+          "evidence_class": "fingerprint_match",
+          "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+        },
+        {
+          "severity": "HIGH",
+          "kind": "potential_bola",
+          "endpoint": "getUserById",
+          "message": "Role 'admin' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 68,
+              "content_type": "application/json",
+              "body_sha256": "ffbd5d8c8e94e536",
+              "url": "http://127.0.0.1:5005/api/v1/users/2",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/users/2 -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            }
+          },
+          "confidence": "high",
+          "evidence_class": "fingerprint_match",
+          "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+        }
+      ]
+    },
+    {
+      "endpoint": "listUsersAdmin",
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "resolved_paths": {
+        "anon": "/api/v1/admin/users",
+        "userA": "/api/v1/admin/users",
+        "userB": "/api/v1/admin/users",
+        "admin": "/api/v1/admin/users"
+      },
+      "public": false,
+      "owner_role": "",
+      "responses": {
+        "anon": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_preview": "{\"users\": [{\"id\": 1, \"name\": \"alice\", \"email\": \"alice@example.com\", \"role\": \"admin\"}, {\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}]}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "156"
+          },
+          "error": null,
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'"
+        },
+        "userA": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_preview": "{\"users\": [{\"id\": 1, \"name\": \"alice\", \"email\": \"alice@example.com\", \"role\": \"admin\"}, {\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}]}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "156"
+          },
+          "error": null,
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        },
+        "userB": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_preview": "{\"users\": [{\"id\": 1, \"name\": \"alice\", \"email\": \"alice@example.com\", \"role\": \"admin\"}, {\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}]}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "156"
+          },
+          "error": null,
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        },
+        "admin": {
+          "status": 200,
+          "length": 156,
+          "content_type": "application/json",
+          "body_preview": "{\"users\": [{\"id\": 1, \"name\": \"alice\", \"email\": \"alice@example.com\", \"role\": \"admin\"}, {\"id\": 2, \"name\": \"bob\", \"email\": \"bob@example.com\", \"role\": \"user\"}]}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "156"
+          },
+          "error": null,
+          "body_sha256": "77f5aacd86fc3963",
+          "url": "http://127.0.0.1:5005/api/v1/admin/users",
+          "method": "GET",
+          "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'"
+        }
+      },
+      "findings": [
+        {
+          "severity": "HIGH",
+          "kind": "missing_auth",
+          "endpoint": "listUsersAdmin",
+          "message": "Endpoint returns 200 for unauthenticated role 'anon'. If this is not intentionally public, authentication is missing.",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 156,
+              "content_type": "application/json",
+              "body_sha256": "77f5aacd86fc3963",
+              "url": "http://127.0.0.1:5005/api/v1/admin/users",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 156,
+              "content_type": "application/json",
+              "body_sha256": "77f5aacd86fc3963",
+              "url": "http://127.0.0.1:5005/api/v1/admin/users",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 156,
+              "content_type": "application/json",
+              "body_sha256": "77f5aacd86fc3963",
+              "url": "http://127.0.0.1:5005/api/v1/admin/users",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 156,
+              "content_type": "application/json",
+              "body_sha256": "77f5aacd86fc3963",
+              "url": "http://127.0.0.1:5005/api/v1/admin/users",
+              "curl": "curl -i -X GET http://127.0.0.1:5005/api/v1/admin/users -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>'",
+              "error": null
+            }
+          },
+          "confidence": "medium",
+          "evidence_class": "unauthenticated_success",
+          "remediation": "Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec."
+        }
+      ]
+    },
+    {
+      "endpoint": "changeEmail",
+      "method": "POST",
+      "path": "/api/v1/users/{id}/email",
+      "resolved_paths": {
+        "anon": "/api/v1/users/2/email",
+        "userA": "/api/v1/users/2/email",
+        "userB": "/api/v1/users/2/email",
+        "admin": "/api/v1/users/2/email"
+      },
+      "public": false,
+      "owner_role": "userB",
+      "responses": {
+        "anon": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"name\": \"bob\", \"email\": \"pwned@example.com\", \"role\": \"user\"}}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "92"
+          },
+          "error": null,
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "method": "POST",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'"
+        },
+        "userA": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"name\": \"bob\", \"email\": \"pwned@example.com\", \"role\": \"user\"}}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "92"
+          },
+          "error": null,
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "method": "POST",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'"
+        },
+        "userB": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"name\": \"bob\", \"email\": \"pwned@example.com\", \"role\": \"user\"}}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "92"
+          },
+          "error": null,
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "method": "POST",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'"
+        },
+        "admin": {
+          "status": 200,
+          "length": 92,
+          "content_type": "application/json",
+          "body_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"name\": \"bob\", \"email\": \"pwned@example.com\", \"role\": \"user\"}}",
+          "headers": {
+            "Server": "BaseHTTP/0.6 Python/3.13.9",
+            "Date": "Sun, 27 Dec 2026 06:46:16 GMT",
+            "Content-Type": "application/json",
+            "Content-Length": "92"
+          },
+          "error": null,
+          "body_sha256": "d936b3ffefb7c6ba",
+          "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+          "method": "POST",
+          "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'"
+        }
+      },
+      "findings": [
+        {
+          "severity": "HIGH",
+          "kind": "missing_auth",
+          "endpoint": "changeEmail",
+          "message": "Endpoint returns 200 for unauthenticated role 'anon'. If this is not intentionally public, authentication is missing.",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            }
+          },
+          "confidence": "medium",
+          "evidence_class": "unauthenticated_success",
+          "remediation": "Enforce authentication/authorization for this endpoint or mark it explicitly public in the spec."
+        },
+        {
+          "severity": "HIGH",
+          "kind": "potential_bola",
+          "endpoint": "changeEmail",
+          "message": "Role 'userA' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            }
+          },
+          "confidence": "high",
+          "evidence_class": "fingerprint_match",
+          "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+        },
+        {
+          "severity": "HIGH",
+          "kind": "potential_bola",
+          "endpoint": "changeEmail",
+          "message": "Role 'admin' can access object owned by 'userB' (same response fingerprint). This is strong BOLA/IDOR evidence.",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            }
+          },
+          "confidence": "high",
+          "evidence_class": "fingerprint_match",
+          "remediation": "Enforce object-level authorization: verify the authenticated principal owns/can access the requested object ID."
+        },
+        {
+          "severity": "MEDIUM",
+          "kind": "state_change_without_clear_auth_boundary",
+          "endpoint": "changeEmail",
+          "message": "State-changing POST succeeded for roles: anon, userA, userB, admin. Confirm authorization is enforced (not just authentication).",
+          "evidence": {
+            "anon": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userA": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "userB": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            },
+            "admin": {
+              "status": 200,
+              "length": 92,
+              "content_type": "application/json",
+              "body_sha256": "d936b3ffefb7c6ba",
+              "url": "http://127.0.0.1:5005/api/v1/users/2/email",
+              "curl": "curl -i -X POST http://127.0.0.1:5005/api/v1/users/2/email -H 'User-Agent: authz-diff/0.2 (+https://github.com/astrakp/authz-diff)' -H 'Accept: application/json, */*' -H 'Authorization: <redacted>' -H 'Content-Type: application/json' --data '{\"email\": \"pwned@example.com\"}'",
+              "error": null
+            }
+          },
+          "confidence": "low",
+          "evidence_class": "uniform_success",
+          "remediation": "Enforce authentication and object/role authorization on mutating endpoints; require CSRF protections where applicable."
+        }
+      ]
+    }
+  ]
+}
