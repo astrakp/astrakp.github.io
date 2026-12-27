@@ -9,19 +9,28 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kapil Dabhade — Application Security Engineer & Security Researcher">
 <meta property="og:description" content="Web/API security, authorization testing, and security automation. Projects, technical case studies, and reproducible security investigations.">
-<meta property="og:url" content="https://astrakp.github.io">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://astrakp.github.io/">
+<meta property="og:image" content="https://astrakp.github.io/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kapil Dabhade — Application Security Engineer & Security Researcher">
+<link rel="canonical" href="https://astrakp.github.io/">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kapil Dabhade — Application Security Engineer & Security Researcher">
 <meta name="twitter:description" content="Web/API security, authorization testing, and security automation.">
+<meta name="twitter:image" content="https://astrakp.github.io/assets/social-card.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='6' y='23' font-family='monospace' font-size='18' fill='%23ffb627'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kapil Dabhade","alternateName":"astrakp","url":"https://astrakp.github.io/","email":"mailto:astrakp361@gmail.com","jobTitle":"Application Security Engineer & Security Researcher","description":"Web/API security, authorization testing, and security automation. Builder of authz-diff and vuln-aws-lab.","sameAs":["https://github.com/astrakp"]}</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" id="progress"></div>
 <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 <a class="to-top" href="#top" id="to-top" aria-label="Back to top">↑</a>
@@ -50,7 +59,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <img class="avatar" src="https://avatars.githubusercontent.com/u/247564641?v=4" alt="Kapil Dabhade" width="68" height="68" loading="lazy">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/247564641?v=4" alt="Kapil Dabhade" width="68" height="68" loading="eager" fetchpriority="high">
         <div class="hero-top">
           <span class="eyebrow">Application Security · Web &amp; API</span>
           <span class="status"><i class="live"></i> Open to AppSec / API security roles</span>
@@ -94,7 +103,7 @@ Authorization boundaries · security automation</span>
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="section featured" id="featured">
   <div class="wrap">
@@ -152,7 +161,7 @@ Authorization boundaries · security automation</span>
 <section class="section" id="proof">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">01</span>Evidence</h2>
+      <h2><span class="num">01</span>At a Glance</h2>
       <p>Concrete outputs over claims: shipped tools, tested code, and documented investigations.</p>
     </div>
     <div class="stats reveal">
@@ -278,7 +287,7 @@ repro: curl -i -X GET .../api/v1/users/2 -H 'Authorization: &lt;redacted&gt;'</p
 <section class="section" id="engineering-evidence">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">02.1</span>Engineering Evidence</h2>
+      <h2><span class="num">03</span>Engineering Evidence</h2>
       <p>Independently reproducible measurements for <code>authz-diff</code>. No unverified performance claims — every value comes from the CI-enforced benchmark or the test suite.</p>
     </div>
 
@@ -334,7 +343,7 @@ PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></p
 <section class="section" id="research">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">03</span>Research &amp; Technical Case Studies</h2>
+      <h2><span class="num">04</span>Research &amp; Technical Case Studies</h2>
       <p>In-depth investigations with threat model, root cause, reproduction, evidence, impact, and remediation. No manufactured findings.</p>
     </div>
 
@@ -397,7 +406,7 @@ PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></p
 <section class="section" id="labs">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">04</span>Lab Writeups</h2>
+      <h2><span class="num">05</span>Lab Writeups</h2>
       <p>201 documented debriefs (200 unique challenges) — kept as a training log, not the headline. Each maps an exploit primitive to the real-world bug class it transfers to.</p>
     </div>
 
@@ -436,7 +445,7 @@ PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></p
 <section class="section" id="techniques">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">05</span>Technique Bank</h2>
+      <h2><span class="num">06</span>Technique Bank</h2>
       <p>Representative primitives extracted from lab work. Each card is the transferable lesson — the part that applies to a real target, not the CTF wrapper.</p>
     </div>
 
@@ -478,7 +487,7 @@ PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></p
           <dt>Preconditions</dt><dd>Multiple identities; predictable or discoverable object identifiers; object-scoped endpoint.</dd>
           <dt>Security impact</dt><dd>Cross-tenant data disclosure and unauthorized state change.</dd>
           <dt>Remediation</dt><dd>Enforce tenant + owner authorization on every object lookup; compare normalized responses across roles in regression tests.</dd>
-          <dt>References</dt><dd><a href="https://github.com/OWASP/API-Security/blob/master/2023/en/src/0xa1-broken-object-level-authorization.md" target="_blank" rel="noopener">OWASP API Security Top 10 · API1:2023 ↗</a> · <a href="https://github.com/astrakp/authz-diff/blob/main/docs/research/multi-tenant-authorization.md" target="_blank" rel="noopener">authz-diff case study ↗</a></dd>
+          <dt>References</dt><dd><a href="https://github.com/OWASP/API-Security/blob/master/editions/2023/en/0xa1-broken-object-level-authorization.md" target="_blank" rel="noopener">OWASP API Security Top 10 · API1:2023 ↗</a> · <a href="https://github.com/astrakp/authz-diff/blob/main/docs/research/multi-tenant-authorization.md" target="_blank" rel="noopener">authz-diff case study ↗</a></dd>
         </dl>
         <div class="lab"><code>authz-diff</code> <code>multi-tenant-authorization</code></div>
       </article>
@@ -822,7 +831,7 @@ PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></p
 <section class="section" id="about">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2><span class="num">06</span>About &amp; Method</h2>
+      <h2><span class="num">07</span>About &amp; Method</h2>
       <p>How I work: reproduce before theorizing, map the trust boundary, and ship defensible artifacts.</p>
     </div>
     <div class="method-flow reveal">
@@ -848,7 +857,7 @@ PYTHONPATH=. python tools/benchmark.py   # 100% detection, 0% FP, ~2ms</code></p
   <div class="wrap">
     <div class="contact-card reveal">
       <div>
-        <span class="eyebrow">07 · Contact</span>
+        <span class="eyebrow">08 · Contact</span>
         <h2>Open to AppSec, API security, and security engineering work.</h2>
         <p>I’m interested in application security engineering, API security testing, and research collaboration. The full tooling and debrief work lives on GitHub.</p>
         <div class="cta-row contact-links">
